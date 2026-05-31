@@ -1,0 +1,2772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Story Forge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Cinzel:wght@400;500;600&family=Courier+Prime:ital@0;1&family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Spectral:ital,wght@0,300;0,400;0,500;1,400&family=Rajdhani:wght@400;500;600&family=Share+Tech+Mono&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=UnifrakturMaguntia&family=Libre+Baskerville:ital@0;1&display=swap" rel="stylesheet">
+<style>
+
+/* ════════════════════════════════════════
+   RESET & BASE
+   ════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:'Spectral',Georgia,serif;background:var(--bg-primary);color:var(--text-primary);transition:background 0.4s,color 0.4s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+::-webkit-scrollbar{width:3px;height:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:2px}
+*{scrollbar-width:thin;scrollbar-color:var(--scrollbar) transparent}
+
+/* ════════════════════════════════════════
+   THEMES
+   ════════════════════════════════════════ */
+body.theme-moonlit{
+  --bg-primary:#16202e;--bg-secondary:#1e2d3e;--bg-tertiary:#1a2535;--bg-input:#1a2535;
+  --border:#2e4060;--border-light:#1e2d3e;
+  --accent:#7aaacf;--accent-dim:#3a5570;--accent-glow:rgba(122,170,207,0.12);
+  --text-primary:#b0d4f0;--text-secondary:#8aacc8;--text-muted:#5a7a9a;--text-ghost:#2e4060;
+  --drop-cap:#7aaacf;--progress:#7aaacf;
+  --sticky:#3d3420;--sticky-border:#c8a870;--sticky-text:#c8a870;
+  --popup-bg:#1e2d3e;--chip-sel:#7aaacf;--chip-sel-text:#0a1520;--scrollbar:#2e4060;
+  --hero-grad:linear-gradient(160deg,#1e2d3e 0%,#16202e 60%,#0e1822 100%);
+  --card-grad:linear-gradient(135deg,#1e2d3e 0%,#1a2535 100%);
+  --capture-tint:rgba(30,80,40,0.15);--sim-tint:rgba(40,60,100,0.15);--author-tint:rgba(100,80,20,0.15);
+  --role-protagonist:#4a8a60;--role-antagonist:#c05050;--role-support:#7070aa;
+  --role-foil:#a08060;--role-narrator:#508a80;--role-unknown:#506070;
+  --status-alive:#4a8a60;--status-dead:#905050;--status-missing:#a07040;--status-unknown:#506070;
+}
+body.theme-sandstone{
+  --bg-primary:#f0e8d8;--bg-secondary:#ede3d0;--bg-tertiary:#e8dece;--bg-input:#ede3d0;
+  --border:#c8b898;--border-light:#d8cdb8;
+  --accent:#9a6830;--accent-dim:#c8b090;--accent-glow:rgba(154,104,48,0.08);
+  --text-primary:#3a2a18;--text-secondary:#5a3e22;--text-muted:#9a8060;--text-ghost:#c8b090;
+  --drop-cap:#9a6830;--progress:#a07840;
+  --sticky:#fdf3d0;--sticky-border:#c8a030;--sticky-text:#7a5c3a;
+  --popup-bg:#fff8ee;--chip-sel:#9a6830;--chip-sel-text:#fff8ee;--scrollbar:#c8b898;
+  --hero-grad:linear-gradient(160deg,#ede3d0 0%,#f0e8d8 60%,#f5efe2 100%);
+  --card-grad:linear-gradient(135deg,#ede3d0 0%,#e8dece 100%);
+  --capture-tint:rgba(20,60,20,0.07);--sim-tint:rgba(30,50,90,0.07);--author-tint:rgba(90,70,10,0.07);
+  --role-protagonist:#2a7a3a;--role-antagonist:#9a2a2a;--role-support:#5a5a8a;
+  --role-foil:#8a6a2a;--role-narrator:#3a7a6a;--role-unknown:#7a7a7a;
+  --status-alive:#2a7a3a;--status-dead:#7a2a2a;--status-missing:#8a5a2a;--status-unknown:#7a7a7a;
+}
+body.theme-scifi{
+  --bg-primary:#090d14;--bg-secondary:#0d1520;--bg-tertiary:#0a1218;--bg-input:#0d1520;
+  --border:#1a3a5a;--border-light:#0d2030;
+  --accent:#00c8ff;--accent-dim:#005a7a;--accent-glow:rgba(0,200,255,0.08);
+  --text-primary:#a0e8ff;--text-secondary:#60b8d8;--text-muted:#2a6080;--text-ghost:#0d3050;
+  --drop-cap:#00c8ff;--progress:#00c8ff;
+  --sticky:#0a2030;--sticky-border:#00c8ff;--sticky-text:#00c8ff;
+  --popup-bg:#0d1520;--chip-sel:#00c8ff;--chip-sel-text:#000810;--scrollbar:#1a3a5a;
+  --hero-grad:linear-gradient(160deg,#0d1520 0%,#090d14 60%,#050a10 100%);
+  --card-grad:linear-gradient(135deg,#0d1520 0%,#0a1218 100%);
+  --capture-tint:rgba(0,80,40,0.15);--sim-tint:rgba(0,60,100,0.15);--author-tint:rgba(100,80,0,0.15);
+  --role-protagonist:#00d890;--role-antagonist:#ff4060;--role-support:#8080ff;
+  --role-foil:#ffaa00;--role-narrator:#00d890;--role-unknown:#405060;
+  --status-alive:#00d890;--status-dead:#ff4060;--status-missing:#ffaa00;--status-unknown:#405060;
+}
+body.theme-fantasy{
+  --bg-primary:#1a1208;--bg-secondary:#241808;--bg-tertiary:#1e1508;--bg-input:#201508;
+  --border:#5a3a18;--border-light:#3a2510;
+  --accent:#d4a840;--accent-dim:#7a5820;--accent-glow:rgba(212,168,64,0.1);
+  --text-primary:#e8c880;--text-secondary:#c0a060;--text-muted:#7a5830;--text-ghost:#3a2510;
+  --drop-cap:#d4a840;--progress:#d4a840;
+  --sticky:#2a1a08;--sticky-border:#d4a840;--sticky-text:#d4a840;
+  --popup-bg:#241808;--chip-sel:#d4a840;--chip-sel-text:#100800;--scrollbar:#5a3a18;
+  --hero-grad:linear-gradient(160deg,#241808 0%,#1a1208 60%,#100c04 100%);
+  --card-grad:linear-gradient(135deg,#241808 0%,#1e1508 100%);
+  --capture-tint:rgba(40,60,10,0.18);--sim-tint:rgba(30,50,80,0.18);--author-tint:rgba(90,70,10,0.18);
+  --role-protagonist:#60a840;--role-antagonist:#c84030;--role-support:#a88040;
+  --role-foil:#80a060;--role-narrator:#6090a0;--role-unknown:#604830;
+  --status-alive:#60a840;--status-dead:#c04030;--status-missing:#c08030;--status-unknown:#604830;
+}
+body.theme-romance{
+  --bg-primary:#1e1218;--bg-secondary:#281820;--bg-tertiary:#221520;--bg-input:#241520;
+  --border:#5a2840;--border-light:#3a1828;
+  --accent:#e87890;--accent-dim:#803050;--accent-glow:rgba(232,120,144,0.1);
+  --text-primary:#f0c8d8;--text-secondary:#d0a0b8;--text-muted:#906070;--text-ghost:#40202e;
+  --drop-cap:#e87890;--progress:#e87890;
+  --sticky:#281a20;--sticky-border:#e87890;--sticky-text:#e87890;
+  --popup-bg:#281820;--chip-sel:#e87890;--chip-sel-text:#100008;--scrollbar:#5a2840;
+  --hero-grad:linear-gradient(160deg,#281820 0%,#1e1218 60%,#160e12 100%);
+  --card-grad:linear-gradient(135deg,#281820 0%,#221520 100%);
+  --capture-tint:rgba(40,60,30,0.15);--sim-tint:rgba(30,40,80,0.15);--author-tint:rgba(90,70,20,0.15);
+  --role-protagonist:#60b890;--role-antagonist:#c85870;--role-support:#a880b8;
+  --role-foil:#d0a060;--role-narrator:#80a8c0;--role-unknown:#705060;
+  --status-alive:#60b890;--status-dead:#b85070;--status-missing:#c09050;--status-unknown:#705060;
+}
+
+/* ════════════════════════════════════════
+   FONT CLASSES  (Writer)
+   ════════════════════════════════════════ */
+.font-spectral{font-family:'Spectral',Georgia,serif}
+.font-playfair{font-family:'Playfair Display','Times New Roman',serif}
+.font-imfell{font-family:'IM Fell English',Georgia,serif}
+.font-crimson{font-family:'Crimson Pro',Georgia,serif}
+.font-baskerville{font-family:'Libre Baskerville',Georgia,serif}
+.font-courier{font-family:'Courier Prime','Courier New',monospace}
+.font-rajdhani{font-family:'Rajdhani',sans-serif;letter-spacing:0.04em}
+.font-sharetech{font-family:'Share Tech Mono',monospace}
+.font-cinzel{font-family:'Cinzel',serif;letter-spacing:0.06em}
+.font-fraktur{font-family:'UnifrakturMaguntia',cursive}
+
+/* ════════════════════════════════════════
+   SHARED LAYOUT
+   ════════════════════════════════════════ */
+#app{display:flex;flex-direction:column;height:100dvh;width:100%;overflow:hidden;position:relative}
+.screen{display:none;flex:1;flex-direction:column;overflow:hidden;height:100%}
+.screen.active{display:flex}
+.icon-btn{background:none;border:none;cursor:pointer;color:var(--text-ghost);font-size:20px;padding:2px;display:flex;align-items:center;justify-content:center;transition:color 0.2s;min-width:44px;min-height:44px}
+.icon-btn:hover,.icon-btn.active{color:var(--accent)}
+
+/* Overlays / sheets */
+.sf-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:200;align-items:flex-end;justify-content:center}
+.sf-overlay.visible{display:flex}
+.sf-overlay.center{align-items:center}
+.sf-sheet{width:100%;max-width:500px;background:var(--popup-bg);border-top:0.5px solid var(--border);border-radius:20px 20px 0 0;padding:20px 20px 44px;max-height:80vh;overflow-y:auto}
+.sf-sheet h2{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px;font-family:'Cinzel',serif}
+.sf-modal{background:var(--popup-bg);border-radius:16px;padding:22px;width:88%;max-width:360px;border:0.5px solid var(--border)}
+.sf-modal h3{font-family:'Cinzel',serif;font-size:13px;letter-spacing:0.08em;color:var(--accent);margin-bottom:14px}
+.sf-input{width:100%;background:var(--bg-input);border:0.5px solid var(--border);border-radius:8px;padding:9px 12px;font-size:14px;font-family:inherit;color:var(--text-primary);outline:none;transition:border-color 0.2s}
+.sf-input:focus{border-color:var(--accent)}
+.sf-input::placeholder{color:var(--text-ghost)}
+textarea.sf-input{resize:vertical;min-height:70px;line-height:1.6}
+.sf-btn-row{display:flex;gap:8px;margin-top:12px}
+.sf-btn{flex:1;padding:10px;border-radius:8px;cursor:pointer;font-size:13px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.05em;border:none}
+.sf-btn.primary{background:var(--accent);color:var(--chip-sel-text)}
+.sf-btn.secondary{background:var(--bg-tertiary);color:var(--text-muted);border:0.5px solid var(--border)}
+.sf-btn.danger{background:none;color:#c03;border:0.5px solid #c03}
+.sf-label{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;margin-top:16px;display:block}
+.sf-label:first-child{margin-top:0}
+
+/* Toast */
+#sf-toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:var(--bg-tertiary);border:0.5px solid var(--border);border-radius:20px;padding:8px 18px;font-size:12px;color:var(--text-secondary);opacity:0;pointer-events:none;transition:opacity 0.3s;z-index:900;white-space:nowrap}
+#sf-toast.show{opacity:1}
+
+/* Theme picker (shared) */
+.theme-options{display:flex;flex-direction:column;gap:8px}
+.theme-opt{padding:12px 16px;border-radius:10px;cursor:pointer;border:1.5px solid transparent;transition:border-color 0.2s;display:flex;align-items:center;justify-content:space-between}
+.theme-opt.active{border-color:var(--accent)}
+.theme-opt-name{font-size:14px;font-weight:500}
+.theme-dot-row{display:flex;gap:5px}
+.theme-dot{width:12px;height:12px;border-radius:50%}
+
+/* ════════════════════════════════════════
+   BOTTOM NAV
+   ════════════════════════════════════════ */
+#bottom-nav{display:flex;flex-shrink:0;border-top:0.5px solid var(--border-light);background:var(--bg-primary);z-index:50}
+#bottom-nav.hidden{display:none}
+.nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px 10px;cursor:pointer;gap:3px;background:none;border:none;transition:color 0.2s;color:var(--text-ghost);min-height:52px;position:relative}
+.nav-tab.active{color:var(--accent)}
+.nav-tab-icon{font-size:20px;line-height:1}
+.nav-tab-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;font-family:'Rajdhani',sans-serif;font-weight:600}
+
+/* ════════════════════════════════════════
+   SCREEN: HUB
+   ════════════════════════════════════════ */
+#screen-hub{overflow:hidden}
+#hub-topbar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 10px;flex-shrink:0;border-bottom:0.5px solid var(--border-light)}
+#hub-wordmark{font-family:'Cinzel',serif;font-size:15px;font-weight:600;letter-spacing:0.12em;color:var(--accent);text-transform:uppercase}
+#hub-wordmark span{color:var(--text-muted);font-weight:400;font-size:12px}
+#hub-scroll{flex:1;overflow-y:auto;padding-bottom:16px}
+
+/* Hero */
+#hub-hero{background:var(--hero-grad);padding:18px 16px 16px;border-bottom:0.5px solid var(--border-light);position:relative;overflow:hidden}
+#hub-hero::before{content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;background:var(--accent);opacity:0.04;filter:blur(50px);pointer-events:none}
+.hub-hero-lbl{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-ghost);margin-bottom:6px;font-family:'Rajdhani',sans-serif;font-weight:600}
+#hub-story-title{font-family:'Cinzel',serif;font-size:21px;font-weight:500;color:var(--text-primary);line-height:1.2;margin-bottom:3px;letter-spacing:0.03em}
+#hub-story-subtitle{font-size:12px;color:var(--text-muted);font-style:italic;margin-bottom:10px;font-family:'Crimson Pro',serif}
+#hub-picker-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.hub-story-chip{padding:4px 12px;border-radius:12px;font-size:11px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.04em;background:var(--bg-tertiary);border:0.5px solid var(--border);color:var(--text-muted);cursor:pointer;transition:all 0.15s}
+.hub-story-chip.active{background:var(--accent);color:var(--chip-sel-text);border-color:var(--accent)}
+#hub-story-meta{display:flex;gap:18px;flex-wrap:wrap;margin-bottom:14px}
+.hub-meta-item{display:flex;flex-direction:column;gap:1px}
+.hub-meta-val{font-size:16px;font-weight:500;color:var(--accent);font-family:'Rajdhani',sans-serif}
+.hub-meta-lbl{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-ghost);font-family:'Rajdhani',sans-serif}
+#hub-progress-bar{height:1px;background:var(--border);position:relative}
+#hub-progress-fill{position:absolute;left:0;top:0;height:100%;background:var(--accent);transition:width 0.8s ease}
+#hub-no-story{font-size:13px;color:var(--text-ghost);font-style:italic;padding:4px 0 10px}
+
+/* Hub section heading */
+.hub-sh{font-size:9px;letter-spacing:0.16em;text-transform:uppercase;color:var(--text-ghost);padding:14px 16px 8px;font-family:'Rajdhani',sans-serif;font-weight:600}
+
+/* Quick actions */
+#hub-actions{display:flex;gap:8px;padding:12px 14px 4px}
+.hub-act-btn{flex:1;padding:11px 6px;border-radius:12px;cursor:pointer;font-size:12px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.05em;text-transform:uppercase;border:0.5px solid var(--border);background:var(--bg-secondary);color:var(--text-muted);transition:all 0.15s;display:flex;flex-direction:column;align-items:center;gap:4px}
+.hub-act-btn:hover{color:var(--accent);border-color:var(--accent)}
+.hub-act-icon{font-size:18px}
+
+/* Cross-reference / Story Intelligence */
+#hub-xref{padding:0 14px 8px}
+.xref-card{background:var(--card-grad);border:0.5px solid var(--border);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.xref-title{font-size:11px;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);font-family:'Rajdhani',sans-serif;font-weight:600;margin-bottom:8px}
+.xref-item{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--text-secondary);margin-bottom:4px;line-height:1.5}
+.xref-icon{font-size:13px;flex-shrink:0;margin-top:1px}
+.xref-empty{font-size:11px;color:var(--text-ghost);font-style:italic}
+
+/* Recent */
+#hub-recent-list{padding:0 14px;display:flex;flex-direction:column;gap:1px}
+.hub-recent-item{display:flex;align-items:center;gap:12px;padding:10px;border-radius:10px;cursor:pointer;transition:background 0.15s}
+.hub-recent-item:hover{background:var(--bg-secondary)}
+.hub-recent-icon{width:34px;height:34px;border-radius:8px;background:var(--bg-secondary);border:0.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+.hub-recent-info{flex:1;min-width:0}
+.hub-recent-name{font-size:14px;color:var(--text-primary);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hub-recent-meta{font-size:11px;color:var(--text-muted);font-family:'Rajdhani',sans-serif}
+.hub-recent-arrow{color:var(--text-ghost);font-size:16px}
+
+/* ════════════════════════════════════════
+   SCREEN: WRITER
+   ════════════════════════════════════════ */
+#screen-writer{position:relative}
+#writer-topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 8px;border-bottom:0.5px solid var(--border-light);flex-shrink:0;transition:opacity 0.3s}
+#writer-topbar.hidden{opacity:0;pointer-events:none;height:0;padding:0;overflow:hidden}
+#writer-proj-title{font-size:13px;font-weight:500;color:var(--text-muted);letter-spacing:0.04em;cursor:pointer}
+.writer-icons{display:flex;gap:14px;align-items:center}
+
+/* Format bar */
+#format-bar{display:flex;align-items:center;padding:6px 10px;background:var(--bg-secondary);border-bottom:0.5px solid var(--border);flex-shrink:0;gap:4px;overflow-x:auto;transition:opacity 0.3s}
+#format-bar.dim{opacity:0.2}
+#format-bar::-webkit-scrollbar{display:none}
+.fmt-btn{background:none;border:none;cursor:pointer;color:var(--text-ghost);font-size:16px;padding:5px 8px;border-radius:6px;transition:color 0.2s,background 0.2s;white-space:nowrap;font-family:inherit;min-height:36px;display:flex;align-items:center;justify-content:center}
+.fmt-btn:hover,.fmt-btn.active{color:var(--accent);background:var(--accent-glow)}
+.fmt-sep{width:0.5px;background:var(--border);height:20px;flex-shrink:0;margin:0 3px}
+
+/* Chapter strip */
+#chapter-strip{display:flex;align-items:center;justify-content:space-between;padding:5px 14px;flex-shrink:0;transition:opacity 0.3s}
+#chapter-strip.hidden{opacity:0;pointer-events:none;height:0;padding:0;overflow:hidden}
+.ch-label{font-size:11px;letter-spacing:0.06em;color:var(--accent);text-transform:uppercase;cursor:pointer}
+.ch-nav{display:flex;gap:14px}
+.ch-nav button{background:none;border:none;cursor:pointer;color:var(--text-ghost);font-size:18px;transition:color 0.2s}
+.ch-nav button:hover{color:var(--accent)}
+
+/* Progress bar */
+#writer-prog{height:1px;background:var(--border-light);flex-shrink:0;position:relative}
+#writer-prog-fill{position:absolute;left:0;top:0;height:100%;background:var(--progress);width:0%;transition:width 0.5s ease}
+
+/* Re-entry banner */
+#reentry-banner{margin:8px 12px 4px;background:var(--bg-secondary);border-left:2px solid var(--accent);border-radius:0 8px 8px 0;padding:7px 11px;font-size:11px;color:var(--text-muted);line-height:1.5;flex-shrink:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+#reentry-banner.hidden{display:none}
+.reentry-lbl{font-size:9px;letter-spacing:0.07em;color:var(--accent);margin-bottom:2px}
+#reentry-close{background:none;border:none;color:var(--text-ghost);cursor:pointer;font-size:16px;flex-shrink:0;padding:0}
+
+/* Editor */
+#editor-wrapper{flex:1;overflow-y:auto;position:relative}
+#editor{min-height:100%;padding:20px 18px 80px;font-size:16px;line-height:1.85;color:var(--text-primary);outline:none;caret-color:var(--accent)}
+#editor p:first-child::first-letter,#editor>div:first-child::first-letter{font-size:3.2em;font-family:'Cinzel',serif;float:left;line-height:0.75;padding-right:6px;padding-top:6px;color:var(--drop-cap)}
+
+/* Writer bottom */
+#writer-bottom{flex-shrink:0;padding:8px 14px;border-top:0.5px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;background:var(--bg-primary);transition:opacity 0.3s}
+#writer-bottom.hidden{opacity:0;pointer-events:none;height:0;padding:0;overflow:hidden}
+#word-count{font-size:11px;color:var(--text-ghost);letter-spacing:0.04em}
+#save-indicator{font-size:11px;color:var(--text-ghost)}
+#save-indicator.unsaved{color:var(--accent)}
+
+/* Focus-mode tap zone — tap where the topbar normally sits to momentarily reveal controls */
+#focus-tap-zone{display:none;position:fixed;top:0;left:0;right:0;height:56px;z-index:80;cursor:pointer}
+body.focus-mode #focus-tap-zone{display:block}
+
+/* Font-panel: shield the editor from taps/focus so keyboard never appears */
+body.font-panel-open #editor-wrapper::after{
+  content:'';position:absolute;inset:0;z-index:1;
+  cursor:default;
+}
+body.font-panel-open #editor{
+  pointer-events:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+/* Font-panel dismiss zone — covers topbar while font panel is open; tap it to close panel */
+#font-dismiss-zone{display:none;position:fixed;top:0;left:0;right:0;z-index:105;cursor:pointer;background:transparent;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+body.font-panel-open #font-dismiss-zone{display:flex}
+#font-dismiss-hint{font-size:9px;letter-spacing:0.1em;font-family:'Rajdhani',sans-serif;font-weight:600;color:var(--accent);text-transform:uppercase;opacity:0.75;text-align:center;pointer-events:none}
+/* Aa button glows while font panel is active */
+body.font-panel-open #font-panel-btn{color:var(--accent);background:var(--accent-glow)}
+/* Transparent backdrop while font panel open — editor stays scrollable behind it */
+body.font-panel-open #panel-backdrop{background:transparent !important;pointer-events:none !important}
+body.focus-mode #format-bar{opacity:0.15}
+body.focus-mode #format-bar:hover,body.focus-mode #format-bar:focus-within{opacity:1}
+body.focus-mode #bottom-nav{display:none}
+body.focus-mode #writer-float-nav{display:none}
+/* focus-reveal: user tapped the tap-zone to temporarily show controls */
+body.focus-mode.focus-reveal #writer-topbar{opacity:1 !important;pointer-events:auto !important;height:auto !important;padding:10px 14px 8px !important;overflow:visible !important}
+body.focus-mode.focus-reveal #chapter-strip{opacity:1 !important;pointer-events:auto !important;height:auto !important;padding:5px 14px !important;overflow:visible !important}
+body.focus-mode.focus-reveal #writer-bottom{opacity:1 !important;pointer-events:auto !important;height:auto !important;padding:8px 14px !important;overflow:visible !important}
+body.focus-mode.focus-reveal #format-bar{opacity:1 !important}
+body.focus-mode.focus-reveal #writer-float-nav{display:flex !important}
+
+/* Floating mini-nav shown in writer when keyboard is hidden */
+#writer-float-nav{display:none;position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--bg-primary);border-top:0.5px solid var(--border-light);flex-shrink:0}
+#writer-float-nav.visible{display:flex}
+#writer-float-nav .nav-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:8px 4px 10px;cursor:pointer;gap:3px;background:none;border:none;transition:color 0.2s;color:var(--text-ghost);min-height:52px;position:relative}
+#writer-float-nav .nav-tab.active{color:var(--accent)}
+#writer-float-nav .nav-tab-icon{font-size:20px;line-height:1}
+#writer-float-nav .nav-tab-label{font-size:9px;letter-spacing:0.08em;text-transform:uppercase;font-family:'Rajdhani',sans-serif;font-weight:600}
+
+/* Writer panels (slide up from bottom) */
+.writer-panel{position:fixed;bottom:0;left:0;right:0;background:var(--popup-bg);border-top:0.5px solid var(--border);border-radius:16px 16px 0 0;padding:0;z-index:100;transform:translateY(100%);transition:transform 0.3s ease;max-height:48vh;overflow:hidden;display:flex;flex-direction:column}
+.panel-inner{flex:1;overflow-y:auto;padding:16px 16px 0;overscroll-behavior:contain}
+.panel-footer{flex-shrink:0;padding:10px 16px 32px;border-top:0.5px solid var(--border-light);background:var(--popup-bg)}
+.writer-panel.open{transform:translateY(0)}
+.panel-handle{width:36px;height:3px;border-radius:2px;background:var(--border);margin:0 auto 0;display:block}
+.panel-header{flex-shrink:0;padding:14px 16px 10px;border-bottom:0.5px solid var(--border-light)}
+.panel-title{font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-top:10px;margin-bottom:0;font-family:'Cinzel',serif}
+#panel-backdrop{display:none;position:fixed;inset:0;z-index:90;background:rgba(0,0,0,0.4)}
+
+/* Font panel */
+.font-genre-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.genre-tab{padding:5px 12px;border-radius:12px;font-size:11px;border:0.5px solid var(--border);background:var(--bg-tertiary);color:var(--text-muted);cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.05em;transition:all 0.15s}
+.genre-tab.active{background:var(--accent);color:var(--chip-sel-text);border-color:var(--accent)}
+.font-scroll{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.font-row{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-radius:8px;cursor:pointer;border:0.5px solid transparent;transition:all 0.15s}
+.font-row:hover{border-color:var(--border);background:var(--bg-secondary)}
+.font-row.selected{border-color:var(--accent);background:var(--accent-glow)}
+.font-preview{font-size:15px;color:var(--text-secondary)}
+.font-name-lbl{font-size:10px;color:var(--text-ghost);font-family:'Rajdhani',sans-serif;letter-spacing:0.06em}
+.font-size-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.font-size-slider{flex:1;accent-color:var(--accent)}
+.size-chip{padding:4px 10px;border-radius:10px;font-size:11px;border:0.5px solid var(--border);background:var(--bg-tertiary);color:var(--text-muted);cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:600;transition:all 0.15s}
+.size-chip.on{background:var(--accent);color:var(--chip-sel-text);border-color:var(--accent)}
+.scope-row{display:flex;gap:6px;margin-bottom:10px}
+.scope-pill{padding:5px 14px;border-radius:14px;font-size:11px;border:0.5px solid var(--border);background:var(--bg-tertiary);color:var(--text-muted);cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:600;transition:all 0.15s}
+.scope-pill.active{background:var(--accent);color:var(--chip-sel-text);border-color:var(--accent)}
+
+/* Thesaurus panel */
+.thes-link-row{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--bg-secondary);border-radius:10px;cursor:pointer;border:0.5px solid var(--border);transition:border-color 0.15s;margin-bottom:7px}
+.thes-link-row:hover{border-color:var(--accent)}
+.thes-link-name{font-size:13px;color:var(--text-primary);flex:1}
+.thes-link-url{font-size:10px;color:var(--text-ghost);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.thes-del{background:none;border:none;cursor:pointer;color:var(--text-ghost);font-size:16px;padding:4px}
+.thes-del:hover{color:#c03}
+
+/* Chapter panel */
+.ch-item{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;border-radius:8px;cursor:pointer;border:0.5px solid transparent;transition:all 0.15s;gap:10px;margin-bottom:4px}
+.ch-item:hover{border-color:var(--border);background:var(--bg-secondary)}
+.ch-item.cur{border-color:var(--accent);background:var(--accent-glow)}
+.ch-item-name{font-size:14px;color:var(--text-primary);flex:1}
+.ch-item-wc{font-size:11px;color:var(--text-muted);font-family:'Rajdhani',sans-serif}
+.ch-item-del{background:none;border:none;cursor:pointer;color:var(--text-ghost);font-size:16px;padding:4px}
+.ch-item-del:hover{color:#c03}
+.new-ch-row{display:flex;gap:8px;margin-top:10px}
+.new-ch-input{flex:1;background:var(--bg-input);border:0.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--text-primary);outline:none}
+.new-ch-input:focus{border-color:var(--accent)}
+.new-ch-btn{background:none;border:0.5px solid var(--border);border-radius:8px;padding:8px 14px;cursor:pointer;color:var(--accent);font-size:18px}
+
+/* Stickies panel */
+.sticky-entry{display:flex;align-items:flex-start;gap:8px;background:var(--sticky);border:0.5px solid var(--sticky-border);border-radius:6px;padding:8px 10px;margin-bottom:6px;font-size:12px;color:var(--sticky-text);line-height:1.5;transform:rotate(-0.5deg)}
+.sticky-entry:nth-child(even){transform:rotate(0.8deg)}
+.sticky-del{background:none;border:none;cursor:pointer;color:var(--sticky-text);opacity:0.5;font-size:14px;padding:0;flex-shrink:0}
+.sticky-inp-row{display:flex;gap:8px;margin-top:10px}
+.sticky-inp{flex:1;background:var(--bg-input);border:0.5px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;color:var(--text-primary);outline:none}
+.sticky-inp:focus{border-color:var(--accent)}
+
+/* Print panel */
+.page-chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.page-chip{padding:5px 12px;border-radius:12px;font-size:11px;border:0.5px solid var(--border);background:var(--bg-tertiary);color:var(--text-muted);cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:600;transition:all 0.15s}
+.page-chip.on{background:var(--accent);color:var(--chip-sel-text);border-color:var(--accent)}
+#print-preview-frame{background:white;color:#111;border-radius:4px;padding:24px 28px;font-size:11px;line-height:1.7;overflow:hidden;margin-bottom:12px;width:100%}
+#print-running-head{font-size:9px;letter-spacing:0.1em;text-transform:uppercase;color:#888;border-bottom:0.5px solid #ddd;padding-bottom:6px;margin-bottom:12px}
+#print-body{font-family:Georgia,serif;font-size:11px}
+.print-btn{width:100%;padding:12px;border-radius:10px;background:var(--accent);color:var(--chip-sel-text);border:none;cursor:pointer;font-size:13px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;transition:opacity 0.2s}
+.print-btn:hover{opacity:0.85}
+
+/* ════════════════════════════════════════
+   SCREEN: CHARACTERS
+   ════════════════════════════════════════ */
+#screen-chars{overflow:hidden}
+#chars-topbar{display:flex;align-items:center;justify-content:space-between;padding:10px 14px 8px;border-bottom:0.5px solid var(--border-light);flex-shrink:0}
+#chars-search{width:calc(100% - 28px);background:var(--bg-secondary);border:0.5px solid var(--border);border-radius:8px;padding:8px 12px;font-size:14px;font-family:inherit;color:var(--text-primary);outline:none;margin:8px 14px 4px;transition:border-color 0.2s}
+#chars-search:focus{border-color:var(--accent)}
+#chars-search::placeholder{color:var(--text-ghost)}
+#chars-list-scroll{flex:1;overflow-y:auto;padding-bottom:80px}
+#chars-list{display:flex;flex-direction:column}
+
+.char-card{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer;border-bottom:0.5px solid var(--border-light);transition:background 0.15s;min-height:70px}
+.char-card:hover{background:var(--bg-secondary)}
+.char-avatar{width:42px;height:42px;border-radius:50%;background:var(--bg-tertiary);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:17px;color:var(--accent);flex-shrink:0}
+.char-info{flex:1;min-width:0}
+.char-name{font-size:15px;font-weight:500;color:var(--text-primary);margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.char-essence{font-size:12px;color:var(--text-muted);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.char-chips-row{display:flex;gap:4px}
+.role-chip,.status-chip{font-size:10px;padding:1px 7px;border-radius:10px;font-family:'Rajdhani',sans-serif;letter-spacing:0.04em;font-weight:600;text-transform:uppercase;color:#fff}
+.role-chip.protagonist{background:var(--role-protagonist)}
+.role-chip.antagonist{background:var(--role-antagonist)}
+.role-chip.support{background:var(--role-support)}
+.role-chip.foil{background:var(--role-foil)}
+.role-chip.narrator{background:var(--role-narrator)}
+.role-chip.unknown{background:var(--role-unknown)}
+.status-chip.alive{background:var(--status-alive)}
+.status-chip.dead{background:var(--status-dead)}
+.status-chip.missing{background:var(--status-missing)}
+.status-chip.unknown{background:var(--status-unknown)}
+
+#chars-empty{display:none;flex-direction:column;align-items:center;justify-content:center;padding:60px 30px;gap:12px;text-align:center}
+#chars-empty.visible{display:flex}
+.chars-empty-icon{font-size:40px;opacity:0.25}
+.chars-empty-text{font-size:14px;color:var(--text-muted)}
+
+#chars-fab{position:absolute;bottom:70px;right:18px;width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--chip-sel-text);border:none;cursor:pointer;font-size:26px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px var(--accent-glow);z-index:50;transition:transform 0.2s}
+#chars-fab:hover{transform:scale(1.08)}
+
+/* Character detail (overlays the chars screen) */
+#char-detail{display:none;position:absolute;inset:0;background:var(--bg-primary);flex-direction:column;z-index:10}
+#char-detail.visible{display:flex}
+#char-detail-topbar{display:flex;align-items:center;gap:8px;padding:10px 14px 8px;border-bottom:0.5px solid var(--border-light);flex-shrink:0}
+#char-back-btn{background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:22px;min-width:44px;min-height:44px;display:flex;align-items:center;justify-content:center}
+#char-back-btn:hover{color:var(--accent)}
+#char-name-display{font-family:'Cinzel',serif;font-size:17px;font-weight:500;color:var(--text-primary);flex:1;cursor:pointer;letter-spacing:0.03em}
+#char-topbar-chips{display:flex;gap:5px;flex-wrap:wrap}
+
+/* Char tabs */
+#char-tab-bar{display:flex;border-bottom:0.5px solid var(--border-light);flex-shrink:0}
+.char-tab{flex:1;padding:9px 4px 7px;background:none;border:none;cursor:pointer;font-size:11px;letter-spacing:0.07em;text-transform:uppercase;font-family:'Rajdhani',sans-serif;font-weight:600;color:var(--text-ghost);border-bottom:2px solid transparent;transition:color 0.2s,border-color 0.2s}
+.char-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+#char-tab-content{flex:1;overflow:hidden;position:relative}
+.char-pane{display:none;height:100%;overflow-y:auto;padding:14px 16px 90px}
+.char-pane.active{display:block}
+
+/* Role / status pickers */
+.picker-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.pick-chip{padding:5px 12px;border-radius:14px;font-size:12px;border:1.5px solid var(--border);background:var(--bg-secondary);color:var(--text-muted);cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.04em;transition:all 0.15s}
+.pick-chip.sel-protagonist{background:var(--role-protagonist);border-color:var(--role-protagonist);color:#fff}
+.pick-chip.sel-antagonist{background:var(--role-antagonist);border-color:var(--role-antagonist);color:#fff}
+.pick-chip.sel-support{background:var(--role-support);border-color:var(--role-support);color:#fff}
+.pick-chip.sel-foil{background:var(--role-foil);border-color:var(--role-foil);color:#fff}
+.pick-chip.sel-narrator{background:var(--role-narrator);border-color:var(--role-narrator);color:#fff}
+.pick-chip.sel-unknown{background:var(--role-unknown);border-color:var(--role-unknown);color:#fff}
+.pick-chip.sel-alive{background:var(--status-alive);border-color:var(--status-alive);color:#fff}
+.pick-chip.sel-dead{background:var(--status-dead);border-color:var(--status-dead);color:#fff}
+.pick-chip.sel-missing{background:var(--status-missing);border-color:var(--status-missing);color:#fff}
+
+/* Facts fields */
+.cf-row{display:flex;gap:10px;margin-bottom:10px}
+.cf-stack{flex:1;display:flex;flex-direction:column;gap:4px}
+.cf-lbl{font-size:11px;color:var(--text-ghost);letter-spacing:0.05em}
+.cf-field-block{margin-bottom:10px}
+
+/* Links */
+.linked-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:6px}
+.link-tag{display:flex;align-items:center;gap:4px;padding:4px 9px;border-radius:12px;background:var(--bg-secondary);border:0.5px solid var(--border);font-size:12px;color:var(--text-secondary)}
+.link-tag-del{background:none;border:none;cursor:pointer;color:var(--text-ghost);font-size:13px;padding:0}
+.link-tag-del:hover{color:var(--accent)}
+.add-link-row{display:flex;gap:6px}
+.add-link-inp{flex:1;background:var(--bg-input);border:0.5px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;color:var(--text-primary);outline:none}
+.add-link-inp:focus{border-color:var(--accent)}
+.add-link-btn{background:none;border:0.5px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer;color:var(--accent);font-size:18px}
+
+/* Soul chips */
+.soul-section{margin-bottom:16px}
+.soul-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.soul-title{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--accent)}
+.reroll-btn{background:none;border:0.5px solid var(--border);border-radius:6px;padding:3px 8px;cursor:pointer;color:var(--text-ghost);font-size:11px;font-family:'Rajdhani',sans-serif;letter-spacing:0.05em;transition:color 0.15s,border-color 0.15s}
+.reroll-btn:hover{color:var(--accent);border-color:var(--accent)}
+.chip-cloud{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:7px}
+.soul-chip{padding:5px 11px;border-radius:14px;font-size:12px;background:var(--bg-secondary);border:0.5px solid var(--border);color:var(--text-muted);cursor:pointer;transition:all 0.15s;line-height:1.3}
+.soul-chip:hover{border-color:var(--accent-dim);color:var(--text-secondary)}
+.soul-chip.selected{background:var(--accent);color:var(--chip-sel-text);border-color:var(--accent)}
+.sel-tags{display:flex;flex-wrap:wrap;gap:5px}
+.sel-tag{display:flex;align-items:center;gap:4px;padding:4px 9px;border-radius:12px;background:var(--accent-glow);border:0.5px solid var(--accent-dim);font-size:12px;color:var(--text-secondary)}
+.sel-tag-del{background:none;border:none;cursor:pointer;color:var(--accent-dim);font-size:13px;padding:0}
+.sel-tag-del:hover{color:var(--accent)}
+.soul-free-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+@media(max-width:380px){.soul-free-grid{grid-template-columns:1fr}}
+
+/* Capture tab */
+#char-capture{width:100%;min-height:calc(100% - 30px);font-size:15px;line-height:1.85;color:var(--text-primary);background:var(--capture-tint);border:0.5px solid var(--border);border-radius:12px;padding:14px;outline:none;caret-color:var(--accent);font-family:inherit;resize:none}
+#char-capture::placeholder{color:var(--text-ghost);font-style:italic}
+
+/* Simulate tab */
+#sim-prompt-box{font-size:12px;color:var(--text-muted);line-height:1.7;max-height:130px;overflow-y:auto;font-style:italic;margin-bottom:10px;white-space:pre-wrap;background:var(--sim-tint);border:0.5px solid var(--border);border-radius:10px;padding:12px}
+#begin-sim-btn{width:100%;padding:12px;border-radius:10px;background:var(--accent);color:var(--chip-sel-text);border:none;cursor:pointer;font-size:13px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;transition:opacity 0.2s;margin-bottom:12px}
+#begin-sim-btn:hover{opacity:0.85}
+#sim-convo{display:none;flex-direction:column;gap:8px}
+#sim-convo.visible{display:flex}
+.sim-mode-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.mode-pill{padding:5px 14px;border-radius:14px;font-size:12px;cursor:pointer;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.05em;border:1.5px solid var(--border);background:var(--bg-secondary);color:var(--text-muted);transition:all 0.15s}
+.mode-pill.active{background:var(--accent);color:var(--chip-sel-text);border-color:var(--accent)}
+.mode-pill.auth-active{background:#b8900a;color:#fff8e0;border-color:#b8900a}
+.sim-msgs{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow-y:auto}
+.sim-msg{padding:9px 12px;border-radius:12px;font-size:13px;line-height:1.65;max-width:88%}
+.sim-msg.user{align-self:flex-end;background:var(--accent-glow);border:0.5px solid var(--accent-dim);color:var(--text-primary)}
+.sim-msg.char-r{align-self:flex-start;background:var(--bg-secondary);border:0.5px solid var(--border);color:var(--text-secondary)}
+.sim-msg.author{align-self:flex-start;background:var(--author-tint);border:0.5px solid #b8900a;color:var(--text-secondary);font-style:italic}
+.sim-inp-row{display:flex;gap:8px;margin-top:4px}
+#sim-input{flex:1;background:var(--bg-input);border:0.5px solid var(--border);border-radius:10px;padding:9px 12px;font-size:14px;font-family:inherit;color:var(--text-primary);outline:none;transition:border-color 0.2s}
+#sim-input:focus{border-color:var(--accent)}
+.sim-send,.sim-reset{background:none;border:0.5px solid var(--border);border-radius:10px;padding:9px 13px;cursor:pointer;color:var(--accent);font-size:18px;transition:background 0.15s}
+.sim-send:hover,.sim-reset:hover{background:var(--bg-secondary)}
+
+/* Char save bar */
+#char-save-bar{position:absolute;bottom:0;left:0;right:0;padding:10px 16px 16px;background:var(--bg-primary);border-top:0.5px solid var(--border-light);display:flex;align-items:center;justify-content:space-between;z-index:20}
+#char-save-ind{font-size:11px;color:var(--text-ghost)}
+#char-save-ind.unsaved{color:var(--accent)}
+.char-save-btns{display:flex;gap:8px}
+.char-save-btn{background:var(--accent);color:var(--chip-sel-text);border:none;border-radius:8px;padding:8px 18px;font-size:13px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.05em;cursor:pointer}
+.char-del-btn{background:none;border:0.5px solid var(--border);border-radius:8px;padding:8px 12px;color:var(--text-ghost);font-size:18px;cursor:pointer;transition:color 0.2s,border-color 0.2s}
+.char-del-btn:hover{color:#c03;border-color:#c03}
+
+/* Mixer */
+#mixer-result{background:var(--bg-primary);border-radius:12px;padding:14px;margin-bottom:12px}
+#mixer-char-name{font-size:18px;font-family:'Cinzel',serif;color:var(--text-primary);margin-bottom:5px}
+#mixer-impression{font-size:13px;color:var(--text-muted);line-height:1.7;font-style:italic}
+.mixer-cats{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.mixer-cat-row{display:flex;align-items:center;gap:8px}
+.mixer-cat-lbl{font-size:11px;color:var(--text-ghost);width:110px;flex-shrink:0;letter-spacing:0.04em}
+.mixer-cat-val{flex:1;font-size:13px;color:var(--text-secondary);font-style:italic}
+.mixer-reroll{background:none;border:0.5px solid var(--border);border-radius:6px;padding:3px 8px;cursor:pointer;color:var(--text-ghost);font-size:14px;flex-shrink:0;transition:color 0.15s,border-color 0.15s}
+.mixer-reroll:hover{color:var(--accent);border-color:var(--accent)}
+.mixer-btn{width:100%;padding:11px;border-radius:10px;cursor:pointer;font-size:13px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;border:none}
+.mixer-btn.primary{background:var(--accent);color:var(--chip-sel-text)}
+.mixer-btn.secondary{background:var(--bg-primary);color:var(--text-muted);border:0.5px solid var(--border) !important}
+
+</style>
+</head>
+<body class="theme-moonlit">
+<div id="app">
+
+<!-- ════════════════════════════════════════
+     SCREEN: HUB
+     ════════════════════════════════════════ -->
+<div class="screen active" id="screen-hub">
+  <div id="hub-topbar">
+    <div id="hub-wordmark">Story Forge <span>· Hub</span></div>
+    <div style="display:flex;gap:4px">
+      <button class="icon-btn" onclick="openThemeOverlay()" title="Theme">◑</button>
+      <button class="icon-btn" onclick="openHubSettings()" title="Settings">⚙</button>
+    </div>
+  </div>
+  <div id="hub-scroll">
+    <div id="hub-hero">
+      <div class="hub-hero-lbl">Active Story</div>
+      <div id="hub-story-title">—</div>
+      <div id="hub-story-subtitle"></div>
+      <div id="hub-picker-row"></div>
+      <div id="hub-story-meta"></div>
+      <div id="hub-no-story" style="display:none">No story yet — create one below.</div>
+      <div id="hub-progress-bar"><div id="hub-progress-fill" style="width:0%"></div></div>
+    </div>
+    <div id="hub-actions">
+      <button class="hub-act-btn" onclick="navTo('writer')"><span class="hub-act-icon">✒</span>Write</button>
+      <button class="hub-act-btn" onclick="navTo('chars')"><span class="hub-act-icon">⬡</span>Characters</button>
+      <button class="hub-act-btn" onclick="openNewStoryOverlay()"><span class="hub-act-icon">+</span>New Story</button>
+    </div>
+    <div class="hub-sh">Story Intelligence</div>
+    <div id="hub-xref"></div>
+    <div class="hub-sh">Recently Touched</div>
+    <div id="hub-recent-list"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     SCREEN: WRITER
+     ════════════════════════════════════════ -->
+<div class="screen" id="screen-writer">
+  <div id="writer-topbar">
+    <div id="writer-proj-title">—</div>
+    <div class="writer-icons">
+      <button class="icon-btn" id="focus-btn" onclick="toggleFocusMode()" title="Focus mode">◉</button>
+      <button class="icon-btn" onclick="openStickyPanel()" title="Sticky notes">📌</button>
+      <button class="icon-btn" id="speak-btn" onclick="speakText()" title="Read aloud">▶</button>
+    </div>
+  </div>
+  <div id="format-bar">
+    <button class="fmt-btn" onclick="execFmt('bold')"><b>B</b></button>
+    <button class="fmt-btn" onclick="execFmt('italic')"><i>I</i></button>
+    <button class="fmt-btn" onclick="execFmt('underline')"><u>U</u></button>
+    <div class="fmt-sep"></div>
+    <button class="fmt-btn" id="font-panel-btn" ontouchstart="saveSelection()" onmousedown="saveSelection()" onclick="openFontPanel()">Aa</button>
+    <button class="fmt-btn" onclick="openThesPanel()">≈</button>
+    <div class="fmt-sep"></div>
+    <button class="fmt-btn" onclick="openPrintPanel()">⎙</button>
+    <button class="fmt-btn" onclick="openThemeOverlay()">◑</button>
+    <button class="fmt-btn" id="writer-save-btn" onclick="writerSave(false)">↓</button>
+  </div>
+  <div id="chapter-strip">
+    <span class="ch-label" onclick="openChapterPanel()">Chapter <span id="ch-label-num">1</span></span>
+    <div class="ch-nav">
+      <button onclick="prevChapter()" title="Previous">‹</button>
+      <button onclick="openChapterPanel()" title="Manage">≡</button>
+      <button onclick="nextChapter()" title="Next">›</button>
+    </div>
+  </div>
+  <div id="writer-prog"><div id="writer-prog-fill"></div></div>
+  <div id="reentry-banner" class="hidden">
+    <div><div class="reentry-lbl">Last session</div><div id="reentry-text"></div></div>
+    <button id="reentry-close" onclick="document.getElementById('reentry-banner').classList.add('hidden')">✕</button>
+  </div>
+  <div id="editor-wrapper">
+    <div id="editor" contenteditable="true" spellcheck="true"
+         oninput="writerOnInput()"
+         onblur="writerOnBlur()"></div>
+  </div>
+  <div id="writer-bottom">
+    <span id="word-count">0 words</span>
+    <span id="save-indicator">saved ✓</span>
+  </div>
+</div>
+
+<!-- Focus mode tap zone: tap here (top of screen) to temporarily reveal controls -->
+<div id="focus-tap-zone" onclick="focusReveal()"></div>
+
+<!-- Font-panel dismiss zone: covers the topbar area while font panel is open -->
+<div id="font-dismiss-zone" onclick="closeFontPanelMode()">
+  <span id="font-dismiss-hint">✕ &nbsp;Tap here to close &amp; resume writing</span>
+</div>
+
+<!-- ════════════════════════════════════════
+     SCREEN: CHARACTERS
+     ════════════════════════════════════════ -->
+<div class="screen" id="screen-chars">
+  <div id="chars-topbar">
+    <span style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-ghost);font-family:'Rajdhani',sans-serif;font-weight:600">Characters</span>
+    <button class="icon-btn" onclick="openMixerOverlay()" style="font-size:13px;font-family:'Rajdhani',sans-serif;color:var(--text-muted);letter-spacing:0.05em">⚄ Mix</button>
+  </div>
+  <input id="chars-search" type="search" placeholder="Search characters…" oninput="filterChars(this.value)" autocomplete="off" spellcheck="false">
+  <div id="chars-list-scroll">
+    <div id="chars-list"></div>
+    <div id="chars-empty">
+      <div class="chars-empty-icon">⬡</div>
+      <div class="chars-empty-text">No characters yet.<br>Tap + to forge the first.</div>
+    </div>
+  </div>
+  <button id="chars-fab" onclick="newChar()">+</button>
+
+  <!-- Character detail — slides over list -->
+  <div id="char-detail">
+    <div id="char-detail-topbar">
+      <button id="char-back-btn" onclick="closeCharDetail()">‹</button>
+      <div id="char-name-display" onclick="openCharNameModal()">—</div>
+      <div id="char-topbar-chips"></div>
+      <button class="icon-btn" style="font-size:14px" onclick="openCharNameModal()" title="Edit">✎</button>
+    </div>
+    <div id="char-tab-bar">
+      <button class="char-tab active" data-tab="facts"    onclick="charTab('facts')">Facts</button>
+      <button class="char-tab"        data-tab="soul"     onclick="charTab('soul')">Soul</button>
+      <button class="char-tab"        data-tab="capture"  onclick="charTab('capture')">Capture</button>
+      <button class="char-tab"        data-tab="simulate" onclick="charTab('simulate')">Simulate</button>
+    </div>
+    <div id="char-tab-content">
+
+      <!-- FACTS -->
+      <div class="char-pane active" id="pane-facts">
+        <span class="sf-label">Story Role</span>
+        <div class="picker-row" id="role-picker"></div>
+        <span class="sf-label">Story Status</span>
+        <div class="picker-row" id="status-picker"></div>
+        <span class="sf-label">Vitals</span>
+        <div class="cf-row">
+          <div class="cf-stack"><div class="cf-lbl">Age</div><input class="sf-input" id="cf-age" type="text" placeholder="—" autocomplete="off"></div>
+          <div class="cf-stack"><div class="cf-lbl">Pronouns</div><input class="sf-input" id="cf-pronouns" type="text" placeholder="—" autocomplete="off"></div>
+        </div>
+        <div class="cf-field-block"><div class="cf-lbl" style="margin-bottom:4px">Origin</div><input class="sf-input" id="cf-origin" type="text" placeholder="City, region, planet…" autocomplete="off"></div>
+        <div class="cf-field-block"><div class="cf-lbl" style="margin-bottom:4px">Occupation</div><input class="sf-input" id="cf-occupation" type="text" placeholder="What they do…" autocomplete="off"></div>
+        <div class="cf-field-block"><div class="cf-lbl" style="margin-bottom:4px">Appears in chapters</div><input class="sf-input" id="cf-chapters" type="text" placeholder="1, 4, 7–9…" autocomplete="off"></div>
+        <span class="sf-label">Appearance &amp; First Impression</span>
+        <textarea class="sf-input" id="cf-appearance" placeholder="What the reader sees first…" rows="3"></textarea>
+        <span class="sf-label">Linked Characters</span>
+        <div class="linked-row" id="cf-linked-chars"></div>
+        <div class="add-link-row">
+          <input class="add-link-inp" id="cf-link-char" placeholder="Character name…" autocomplete="off">
+          <button class="add-link-btn" onclick="cfAddLink('char')">+</button>
+        </div>
+        <span class="sf-label">Linked Locations</span>
+        <div class="linked-row" id="cf-linked-locs"></div>
+        <div class="add-link-row">
+          <input class="add-link-inp" id="cf-link-loc" placeholder="Location name…" autocomplete="off">
+          <button class="add-link-btn" onclick="cfAddLink('loc')">+</button>
+        </div>
+      </div>
+
+      <!-- SOUL -->
+      <div class="char-pane" id="pane-soul">
+        <div id="soul-sections"></div>
+        <span class="sf-label">Free Fields</span>
+        <div class="soul-free-grid">
+          <div><div class="cf-lbl" style="margin-bottom:4px">What drives them</div><textarea class="sf-input" id="cf-drives" placeholder="Their hunger…" rows="3"></textarea></div>
+          <div><div class="cf-lbl" style="margin-bottom:4px">What stops them</div><textarea class="sf-input" id="cf-stops" placeholder="Their cage…" rows="3"></textarea></div>
+          <div><div class="cf-lbl" style="margin-bottom:4px">What they'd never forgive</div><textarea class="sf-input" id="cf-never" placeholder="The line…" rows="3"></textarea></div>
+          <div><div class="cf-lbl" style="margin-bottom:4px">Physical habit / tell</div><textarea class="sf-input" id="cf-habit" placeholder="The give-away…" rows="3"></textarea></div>
+        </div>
+      </div>
+
+      <!-- CAPTURE -->
+      <div class="char-pane" id="pane-capture">
+        <textarea id="char-capture" placeholder="Dump everything here. 2am ideas. Half-sentences. The thing you almost forgot. No structure required."></textarea>
+        <div style="font-size:11px;color:var(--text-ghost);margin-top:6px;text-align:right;font-style:italic">auto-saves with character</div>
+      </div>
+
+      <!-- SIMULATE -->
+      <div class="char-pane" id="pane-simulate">
+        <div id="sim-prompt-box">Fill out Facts and Soul to generate a richer prompt.</div>
+        <button id="begin-sim-btn" onclick="beginSim()">Begin Simulation</button>
+        <div id="sim-convo">
+          <div class="sim-mode-row">
+            <button class="mode-pill active" id="sim-mode-char"   onclick="setSimMode('char')">In Character</button>
+            <button class="mode-pill"        id="sim-mode-author" onclick="setSimMode('author')">Author Notes</button>
+            <button class="sim-reset" onclick="resetSim()" title="Reset">↺</button>
+          </div>
+          <div class="sim-msgs" id="sim-msgs"></div>
+          <div class="sim-inp-row">
+            <input id="sim-input" type="text" placeholder="Speak to the character…" autocomplete="off" onkeydown="if(event.key==='Enter')sendSim()">
+            <button class="sim-send" onclick="sendSim()">↑</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /char-tab-content -->
+
+    <div id="char-save-bar">
+      <span id="char-save-ind">saved ✓</span>
+      <div class="char-save-btns">
+        <button class="char-del-btn" onclick="confirmCharDelete()" title="Delete">🗑</button>
+        <button class="char-save-btn" onclick="saveCurrentChar()">Save</button>
+      </div>
+    </div>
+  </div><!-- /char-detail -->
+</div><!-- /screen-chars -->
+
+<!-- ════════════════════════════════════════
+     BOTTOM NAV
+     ════════════════════════════════════════ -->
+<div id="bottom-nav">
+  <button class="nav-tab active" id="nav-hub"    onclick="navTo('hub')">
+    <span class="nav-tab-icon">⌂</span><span class="nav-tab-label">Hub</span>
+  </button>
+  <button class="nav-tab"        id="nav-writer" onclick="navTo('writer')">
+    <span class="nav-tab-icon">✒</span><span class="nav-tab-label">Writer</span>
+  </button>
+  <button class="nav-tab"        id="nav-chars"  onclick="navTo('chars')">
+    <span class="nav-tab-icon">⬡</span><span class="nav-tab-label">Characters</span>
+  </button>
+</div>
+
+</div><!-- /#app -->
+
+<!-- Floating nav for writer screen (shown when keyboard is hidden) -->
+<div id="writer-float-nav">
+  <button class="nav-tab" onclick="navTo('hub')">
+    <span class="nav-tab-icon">⌂</span><span class="nav-tab-label">Hub</span>
+  </button>
+  <button class="nav-tab active">
+    <span class="nav-tab-icon">✒</span><span class="nav-tab-label">Writer</span>
+  </button>
+  <button class="nav-tab" onclick="navTo('chars')">
+    <span class="nav-tab-icon">⬡</span><span class="nav-tab-label">Characters</span>
+  </button>
+</div>
+
+<!-- ════════════════════════════════════════
+     SHARED OVERLAYS
+     ════════════════════════════════════════ -->
+
+<!-- Theme -->
+<div class="sf-overlay" id="theme-overlay" onclick="if(event.target===this)this.classList.remove('visible')">
+  <div class="sf-sheet"><h2>Theme</h2><div class="theme-options" id="theme-opts"></div></div>
+</div>
+
+<!-- New Story -->
+<div class="sf-overlay center" id="new-story-overlay" onclick="if(event.target===this)closeNewStoryOverlay()">
+  <div class="sf-modal">
+    <h3>New Story</h3>
+    <input class="sf-input" id="ns-title" type="text" placeholder="Story title…" autocomplete="off" spellcheck="false" style="margin-bottom:8px">
+    <input class="sf-input" id="ns-subtitle" type="text" placeholder="Tagline or genre (optional)…" autocomplete="off" style="font-style:italic">
+    <div class="sf-btn-row">
+      <button class="sf-btn secondary" onclick="closeNewStoryOverlay()">Cancel</button>
+      <button class="sf-btn primary"   onclick="createNewStory()">Create</button>
+    </div>
+  </div>
+</div>
+
+<!-- Hub Settings -->
+<div class="sf-overlay" id="hub-settings-overlay" onclick="if(event.target===this)this.classList.remove('visible')">
+  <div class="sf-sheet"><h2>Settings</h2><div id="hub-settings-rows"></div>
+    <div style="font-size:11px;color:var(--text-ghost);text-align:center;margin-top:16px;font-style:italic">Story Forge · All data stored on this device</div>
+  </div>
+</div>
+
+<!-- Character Name / Essence -->
+<div class="sf-overlay center" id="char-name-overlay" onclick="if(event.target===this)this.classList.remove('visible')">
+  <div class="sf-modal">
+    <h3>Character Identity</h3>
+    <input class="sf-input" id="cn-name"    type="text" placeholder="Name…" autocomplete="off" spellcheck="false" style="margin-bottom:8px;font-family:'Cinzel',serif">
+    <input class="sf-input" id="cn-essence" type="text" placeholder="One-line essence… (optional)" autocomplete="off" style="font-style:italic">
+    <div class="sf-btn-row">
+      <button class="sf-btn secondary" onclick="document.getElementById('char-name-overlay').classList.remove('visible')">Cancel</button>
+      <button class="sf-btn primary"   onclick="saveCharName()">Done</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Character -->
+<div class="sf-overlay center" id="confirm-del-overlay" onclick="if(event.target===this)this.classList.remove('visible')">
+  <div class="sf-modal" style="text-align:center">
+    <p style="font-size:14px;color:var(--text-secondary);line-height:1.6;margin-bottom:16px">Delete <strong id="confirm-del-name" style="color:var(--text-primary)"></strong>?<br>This cannot be undone.</p>
+    <div class="sf-btn-row">
+      <button class="sf-btn secondary" onclick="document.getElementById('confirm-del-overlay').classList.remove('visible')">Cancel</button>
+      <button class="sf-btn danger"    onclick="doCharDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Character Mixer -->
+<div class="sf-overlay" id="mixer-overlay" onclick="if(event.target===this)closeMixerOverlay()">
+  <div class="sf-sheet">
+    <h2 style="display:flex;justify-content:space-between;align-items:center">Background Mixer
+      <button onclick="closeMixerOverlay()" style="background:none;border:none;cursor:pointer;color:var(--text-ghost);font-size:20px;padding:0">✕</button>
+    </h2>
+    <div id="mixer-result">
+      <div id="mixer-char-name">—</div>
+      <div id="mixer-impression"></div>
+    </div>
+    <div class="mixer-cats" id="mixer-cats"></div>
+    <button class="mixer-btn primary"    onclick="mixerRollAll()">⚄ Roll All</button>
+    <button class="mixer-btn secondary"  onclick="mixerSaveAsChar()">Save as New Character</button>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     WRITER PANELS  (slide up from bottom)
+     ════════════════════════════════════════ -->
+
+<!-- Font Panel -->
+<div class="writer-panel" id="font-panel">
+  <div class="panel-header">
+    <span class="panel-handle"></span>
+    <div class="panel-title">Font &amp; Size</div>
+  </div>
+  <div class="panel-inner">
+    <div class="font-genre-tabs" id="font-genre-tabs" style="margin-top:10px"></div>
+    <div class="font-scroll"     id="font-scroll"></div>
+    <div style="margin-top:10px;padding-bottom:4px">
+      <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-family:'Cinzel',serif">Custom Font (Google Fonts name)</div>
+      <div style="display:flex;gap:8px;margin-bottom:6px">
+        <input class="sf-input" id="font-url-input" type="text" placeholder="e.g. Lora" style="font-size:13px" onfocus="this.removeAttribute('readonly')" readonly>
+        <button class="sf-btn primary" style="flex:0;padding:8px 14px;font-size:12px" onclick="addCustomFont()">Add</button>
+      </div>
+      <div id="font-add-status" style="font-size:11px;color:var(--text-muted);min-height:16px"></div>
+      <div id="custom-font-list" style="margin-top:8px"></div>
+    </div>
+  </div>
+  <div class="panel-footer">
+    <div class="scope-row" style="margin-bottom:10px">
+      <button class="scope-pill active" id="scope-selection" onclick="setFontScope('selection')">Selection</button>
+      <button class="scope-pill"        id="scope-page"      onclick="setFontScope('page')">Page</button>
+      <button class="scope-pill"        id="scope-story"     onclick="setFontScope('story')">Story</button>
+    </div>
+    <div class="font-size-row" style="margin-bottom:10px">
+      <input type="range" class="font-size-slider" id="font-size-slider" min="12" max="26" value="16" oninput="applyFontSize(this.value)">
+      <button class="size-chip" onclick="applyFontSize(14)">S</button>
+      <button class="size-chip" onclick="applyFontSize(16)">M</button>
+      <button class="size-chip" onclick="applyFontSize(19)">L</button>
+      <button class="size-chip" onclick="applyFontSize(22)">XL</button>
+    </div>
+    <button class="sf-btn secondary" style="width:100%" onclick="closePanel('font-panel')">Done</button>
+  </div>
+</div>
+
+<!-- Thesaurus Panel -->
+<div class="writer-panel" id="thes-panel">
+  <div class="panel-header">
+    <span class="panel-handle"></span>
+    <div class="panel-title">Thesaurus &amp; References</div>
+  </div>
+  <div class="panel-inner">
+    <div style="font-size:12px;color:var(--text-muted);margin:10px 0 6px;font-style:italic">Select a word in the editor, then tap a link.</div>
+    <div id="sel-word-display" style="font-size:14px;color:var(--accent);margin-bottom:10px;font-family:'Cinzel',serif"></div>
+    <div id="thes-links-list"></div>
+    <div style="display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap">
+      <input class="sf-input" id="new-link-name" placeholder="Label…"          style="font-size:13px;flex:1;min-width:80px">
+      <input class="sf-input" id="new-link-url"  placeholder="URL with {word}" style="font-size:13px;flex:2;min-width:120px">
+      <button class="sf-btn primary" style="flex:0;padding:8px 12px;font-size:12px" onclick="addThesLink()">+</button>
+    </div>
+  </div>
+  <div class="panel-footer">
+    <button class="sf-btn secondary" style="width:100%" onclick="closePanel('thes-panel')">Done</button>
+  </div>
+</div>
+
+<!-- Chapter Panel -->
+<div class="writer-panel" id="chapter-panel">
+  <div class="panel-header">
+    <span class="panel-handle"></span>
+    <div class="panel-title">Chapters</div>
+  </div>
+  <div class="panel-inner">
+    <div style="margin-top:10px" id="chapter-list-el"></div>
+    <div class="new-ch-row" style="margin-top:10px">
+      <input class="new-ch-input" id="new-ch-input" placeholder="New chapter name…" autocomplete="off">
+      <button class="new-ch-btn" onclick="addChapter()">+</button>
+    </div>
+  </div>
+  <div class="panel-footer">
+    <button class="sf-btn secondary" style="width:100%" onclick="closePanel('chapter-panel')">Done</button>
+  </div>
+</div>
+
+<!-- Stickies Panel -->
+<div class="writer-panel" id="sticky-panel">
+  <div class="panel-header">
+    <span class="panel-handle"></span>
+    <div class="panel-title">Sticky Notes</div>
+  </div>
+  <div class="panel-inner">
+    <div style="margin-top:10px" id="sticky-list-el"></div>
+    <div class="sticky-inp-row" style="margin-top:10px">
+      <input class="sticky-inp" id="sticky-inp" placeholder="New note…" autocomplete="off" onkeydown="if(event.key==='Enter')addSticky()">
+      <button class="sf-btn primary" style="flex:0;padding:8px 14px" onclick="addSticky()">+</button>
+    </div>
+  </div>
+  <div class="panel-footer">
+    <button class="sf-btn secondary" style="width:100%" onclick="closePanel('sticky-panel')">Done</button>
+  </div>
+</div>
+
+<!-- Print Panel -->
+<div class="writer-panel" id="print-panel">
+  <div class="panel-header">
+    <span class="panel-handle"></span>
+    <div class="panel-title">Print / Export</div>
+  </div>
+  <div class="panel-inner">
+    <div style="margin-top:10px">
+      <div class="page-chips" id="page-chips-el"></div>
+      <div id="print-size-lbl" style="font-size:11px;color:var(--text-muted);margin-bottom:10px"></div>
+      <div id="print-preview-frame">
+        <div id="print-running-head"></div>
+        <div id="print-body"></div>
+      </div>
+    </div>
+  </div>
+  <div class="panel-footer">
+    <button class="print-btn" style="margin-bottom:8px" onclick="doPrint()">Print / Export PDF</button>
+    <button class="sf-btn secondary" style="width:100%" onclick="closePanel('print-panel')">Cancel</button>
+  </div>
+</div>
+
+<!-- Rename Story -->
+<div class="sf-overlay center" id="rename-story-overlay" onclick="if(event.target===this)this.classList.remove('visible')">
+  <div class="sf-modal">
+    <h3>Rename Story</h3>
+    <input class="sf-input" id="rs-title" type="text" placeholder="Story title…" autocomplete="off" spellcheck="false" style="margin-bottom:8px">
+    <input class="sf-input" id="rs-subtitle" type="text" placeholder="Tagline or genre (optional)…" autocomplete="off" style="font-style:italic">
+    <div class="sf-btn-row">
+      <button class="sf-btn secondary" onclick="document.getElementById('rename-story-overlay').classList.remove('visible')">Cancel</button>
+      <button class="sf-btn primary"   onclick="doRenameStory()">Save</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete Chapter -->
+<div class="sf-overlay center" id="confirm-del-chapter-overlay" onclick="if(event.target===this)this.classList.remove('visible')">
+  <div class="sf-modal" style="text-align:center">
+    <p style="font-size:20px;margin-bottom:6px">💀</p>
+    <p style="font-size:16px;font-weight:900;color:#ff2222;letter-spacing:0.03em;line-height:1.5;margin-bottom:6px;text-align:center"><strong>!!Data within this chapter will be deleted!!</strong></p>
+    <p style="font-size:18px;margin-bottom:14px">💀</p>
+    <p style="font-size:15px;font-weight:700;color:var(--text-primary);margin-bottom:18px;text-align:center">Proceed?</p>
+    <div class="sf-btn-row">
+      <button class="sf-btn secondary" onclick="document.getElementById('confirm-del-chapter-overlay').classList.remove('visible')">Cancel</button>
+      <button class="sf-btn danger"    onclick="doChapterDelete()">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Panel backdrop -->
+<div id="panel-backdrop" onclick="closeAllPanels()"></div>
+
+<!-- Global toast -->
+<div id="sf-toast"></div>
+<script>
+'use strict';
+
+/* ════════════════════════════════════════
+   DB  —  single source of truth
+   All localStorage access goes here.
+   ════════════════════════════════════════ */
+const DB = {
+  K: {
+    projects:   'sfProjects',
+    characters: 'sfCharacters',
+    theme:      'sfTheme',
+    recent:     'sfRecent',
+    active:     'sfActiveStory'
+  },
+
+  /* projects */
+  getProjects(){ try{return JSON.parse(localStorage.getItem(this.K.projects)||'[]')}catch(e){return[]} },
+  saveProjects(a){ localStorage.setItem(this.K.projects,JSON.stringify(a)) },
+  getProject(id){ return this.getProjects().find(p=>p.id===id)||null },
+  upsertProject(p){
+    const all=this.getProjects(), i=all.findIndex(x=>x.id===p.id);
+    if(i>=0) all[i]=p; else all.unshift(p);
+    this.saveProjects(all);
+  },
+  deleteProject(id){ this.saveProjects(this.getProjects().filter(p=>p.id!==id)) },
+
+  /* characters */
+  getChars(){ try{return JSON.parse(localStorage.getItem(this.K.characters)||'{}')}catch(e){return{}} },
+  saveChars(o){ localStorage.setItem(this.K.characters,JSON.stringify(o)) },
+  getChar(id){ return this.getChars()[id]||null },
+  upsertChar(c){
+    const all=this.getChars();
+    all[c.id]={...c,savedAt:Date.now()};
+    this.saveChars(all);
+  },
+  deleteChar(id){ const all=this.getChars(); delete all[id]; this.saveChars(all) },
+
+  /* theme */
+  getTheme(){ return localStorage.getItem(this.K.theme)||'moonlit' },
+  setTheme(t){ localStorage.setItem(this.K.theme,t) },
+
+  /* active story */
+  getActive(){ try{return JSON.parse(localStorage.getItem(this.K.active)||'null')}catch(e){return null} },
+  setActive(o){ localStorage.setItem(this.K.active,JSON.stringify(o)) },
+
+  /* recent */
+  getRecent(){ try{return JSON.parse(localStorage.getItem(this.K.recent)||'[]')}catch(e){return[]} },
+  touchRecent(item){
+    const all=this.getRecent().filter(r=>!(r.type===item.type&&r.id===item.id));
+    all.unshift({...item,ts:Date.now()});
+    localStorage.setItem(this.K.recent,JSON.stringify(all.slice(0,8)));
+  },
+  clearRecent(){ localStorage.setItem(this.K.recent,'[]') },
+
+  /* cross-reference intelligence */
+  getIntelligence(projectId){
+    const project=this.getProject(projectId);
+    if(!project) return null;
+    const chars=Object.values(this.getChars()).filter(c=>!c.projectId||c.projectId===projectId);
+    const chapters=Object.values(project.chapters||{});
+    const chapterRefs=chars.filter(c=>c.chapters&&c.chapters.trim()).map(c=>({char:c.name,chapters:c.chapters}));
+    const charLinks=chars.filter(c=>c.linkedChars&&c.linkedChars.length).map(c=>({from:c.name,to:c.linkedChars}));
+    const locLinks=chars.filter(c=>c.linkedLocs&&c.linkedLocs.length).map(c=>({char:c.name,locs:c.linkedLocs}));
+    return {chars,chapters,chapterRefs,charLinks,locLinks,project};
+  },
+
+  /* storage size */
+  storageSize(){
+    let t=0;
+    for(let k in localStorage) if(Object.prototype.hasOwnProperty.call(localStorage,k)) t+=(localStorage[k]||'').length*2;
+    return t<1048576?Math.round(t/1024)+' KB':(t/1048576).toFixed(1)+' MB';
+  }
+};
+
+
+/* ════════════════════════════════════════
+   UTILITIES
+   ════════════════════════════════════════ */
+function genId(pfx){ return pfx+'_'+Date.now()+'_'+Math.random().toString(36).slice(2,6) }
+function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
+function pickRandom(arr){ return arr[Math.floor(Math.random()*arr.length)] }
+function shuffle(arr){ const a=[...arr]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]} return a }
+
+function sfToast(msg,dur=2200){
+  const el=document.getElementById('sf-toast');
+  el.textContent=msg; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),dur);
+}
+
+function fmtRelative(ts){
+  if(!ts) return '—';
+  const d=Date.now()-ts, m=Math.floor(d/60000);
+  if(m<2) return 'just now';
+  if(m<60) return m+'m ago';
+  const h=Math.floor(m/60);
+  if(h<24) return h+'h ago';
+  const dy=Math.floor(h/24);
+  if(dy<7) return dy+'d ago';
+  return new Date(ts).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+}
+
+
+/* ════════════════════════════════════════
+   THEME
+   ════════════════════════════════════════ */
+const THEME_DEFS=[
+  {id:'moonlit',   name:'Moonlit Desert',  bg:'#16202e',accent:'#7aaacf',text:'#b0d4f0'},
+  {id:'sandstone', name:'Warm Sandstone',  bg:'#f0e8d8',accent:'#9a6830',text:'#3a2a18'},
+  {id:'scifi',     name:'Deep Space',      bg:'#090d14',accent:'#00c8ff',text:'#a0e8ff'},
+  {id:'fantasy',   name:'Ancient Ember',   bg:'#1a1208',accent:'#d4a840',text:'#e8c880'},
+  {id:'romance',   name:'Midnight Rose',   bg:'#1e1218',accent:'#e87890',text:'#f0c8d8'}
+];
+
+function applyTheme(t){
+  document.body.className='theme-'+t;
+  DB.setTheme(t);
+}
+
+function openThemeOverlay(){
+  const c=document.getElementById('theme-opts');
+  c.innerHTML='';
+  const cur=DB.getTheme();
+  THEME_DEFS.forEach(t=>{
+    const d=document.createElement('div');
+    d.className='theme-opt'+(t.id===cur?' active':'');
+    d.style.background=t.bg;
+    d.innerHTML=`<span class="theme-opt-name" style="color:${t.text}">${t.name}</span>
+      <div class="theme-dot-row">
+        <div class="theme-dot" style="background:${t.accent}"></div>
+        <div class="theme-dot" style="background:${t.text}"></div>
+      </div>`;
+    d.onclick=()=>{ applyTheme(t.id); document.getElementById('theme-overlay').classList.remove('visible') };
+    c.appendChild(d);
+  });
+  document.getElementById('theme-overlay').classList.add('visible');
+}
+
+
+/* ════════════════════════════════════════
+   NAVIGATION
+   ════════════════════════════════════════ */
+const SCREENS=['hub','writer','chars'];
+let currentScreen='hub';
+
+function navTo(id){
+  if(currentScreen==='writer') writerSave(true);
+  if(currentScreen==='chars'&&CF.dirty) saveCurrentChar();
+  SCREENS.forEach(s=>{
+    document.getElementById('screen-'+s).classList.toggle('active',s===id);
+    const tab=document.getElementById('nav-'+s);
+    if(tab) tab.classList.toggle('active',s===id);
+  });
+  const isWriter=id==='writer';
+  document.getElementById('bottom-nav').classList.toggle('hidden',isWriter);
+  // Float nav: show in writer when keyboard is not up; hide on other screens
+  const floatNav=document.getElementById('writer-float-nav');
+  floatNav.classList.toggle('visible',isWriter&&!W.keyboardVisible);
+  currentScreen=id;
+  if(id==='hub')    refreshHub();
+  if(id==='writer') writerActivate();
+  if(id==='chars')  renderCharList();
+}
+
+/* ── Keyboard-visibility detection for writer float nav ── */
+(function setupKeyboardDetection(){
+  let baseHeight=window.innerHeight;
+  let kbTimer=null;
+  function checkKeyboard(){
+    const newH=window.innerHeight;
+    const diff=baseHeight-newH;
+    const kbUp=diff>150; // keyboard threshold
+    if(W.keyboardVisible===kbUp) return;
+    W.keyboardVisible=kbUp;
+    const floatNav=document.getElementById('writer-float-nav');
+    if(currentScreen==='writer'&&!W.focusMode){
+      floatNav.classList.toggle('visible',!kbUp);
+    }
+    // Also adjust editor bottom padding so text isn't hidden behind float nav
+    document.getElementById('editor').style.paddingBottom=kbUp?'80px':'110px';
+  }
+  window.addEventListener('resize',()=>{
+    clearTimeout(kbTimer);
+    kbTimer=setTimeout(checkKeyboard,100);
+  });
+  // On editor focus (keyboard likely coming up)
+  document.getElementById('editor').addEventListener('focus',()=>{
+    clearTimeout(kbTimer);
+    kbTimer=setTimeout(()=>{
+      baseHeight=Math.max(baseHeight,window.innerHeight);
+      checkKeyboard();
+    },400);
+  });
+  document.getElementById('editor').addEventListener('blur',()=>{
+    clearTimeout(kbTimer);
+    kbTimer=setTimeout(()=>{
+      baseHeight=window.innerHeight;
+      checkKeyboard();
+    },300);
+  });
+})();
+
+
+/* ════════════════════════════════════════
+   HUB
+   ════════════════════════════════════════ */
+function refreshHub(){
+  renderHubHero();
+  renderHubXref();
+  renderHubRecent();
+}
+
+function renderHubHero(){
+  const projects=DB.getProjects();
+  let active=DB.getActive(), project=null;
+  if(active&&active.projectId) project=DB.getProject(active.projectId);
+  if(!project&&projects.length){
+    project=projects.slice().sort((a,b)=>(b.lastEdited||0)-(a.lastEdited||0))[0];
+    if(project){ active={projectId:project.id,title:project.name,subtitle:''}; DB.setActive(active); }
+  }
+
+  /* story picker chips */
+  const row=document.getElementById('hub-picker-row');
+  row.innerHTML='';
+  if(projects.length>1){
+    projects.forEach(p=>{
+      const chip=document.createElement('button');
+      chip.className='hub-story-chip'+(project&&p.id===project.id?' active':'');
+      chip.textContent=p.name;
+      chip.onclick=()=>{ DB.setActive({projectId:p.id,title:p.name,subtitle:''}); renderHubHero(); renderHubXref(); };
+      row.appendChild(chip);
+    });
+  }
+
+  const noMsg=document.getElementById('hub-no-story');
+  if(!project){
+    document.getElementById('hub-story-title').textContent='—';
+    document.getElementById('hub-story-subtitle').textContent='';
+    document.getElementById('hub-story-meta').innerHTML='';
+    noMsg.style.display='block';
+    document.getElementById('hub-progress-fill').style.width='0%';
+    return;
+  }
+  noMsg.style.display='none';
+  document.getElementById('hub-story-title').textContent=project.name;
+  document.getElementById('hub-story-subtitle').textContent=(active&&active.subtitle)||'';
+
+  const chs=Object.values(project.chapters||{});
+  const words=chs.reduce((n,ch)=>n+(ch.content||'').replace(/<[^>]+>/g,'').split(/\s+/).filter(Boolean).length,0);
+  const charCount=Object.values(DB.getChars()).filter(c=>!c.projectId||c.projectId===project.id).length;
+  document.getElementById('hub-story-meta').innerHTML=`
+    <div class="hub-meta-item"><span class="hub-meta-val">${words.toLocaleString()}</span><span class="hub-meta-lbl">Words</span></div>
+    <div class="hub-meta-item"><span class="hub-meta-val">${chs.length}</span><span class="hub-meta-lbl">Chapters</span></div>
+    <div class="hub-meta-item"><span class="hub-meta-val">${charCount}</span><span class="hub-meta-lbl">Characters</span></div>
+    <div class="hub-meta-item"><span class="hub-meta-val">${fmtRelative(project.lastEdited)}</span><span class="hub-meta-lbl">Last edit</span></div>`;
+  document.getElementById('hub-progress-fill').style.width=Math.min(100,Math.round(words/80000*100))+'%';
+}
+
+function renderHubXref(){
+  const active=DB.getActive();
+  const el=document.getElementById('hub-xref');
+  if(!active||!active.projectId){ el.innerHTML=''; return; }
+  const intel=DB.getIntelligence(active.projectId);
+  if(!intel){ el.innerHTML=''; return; }
+  const cards=[];
+  if(intel.chapterRefs.length){
+    const rows=intel.chapterRefs.slice(0,5).map(r=>`<div class="xref-item"><span class="xref-icon">⬡</span><span><b>${esc(r.char)}</b> → Ch. ${esc(r.chapters)}</span></div>`).join('');
+    cards.push(`<div class="xref-card"><div class="xref-title">Chapter Appearances</div>${rows}</div>`);
+  }
+  if(intel.charLinks.length){
+    const rows=intel.charLinks.slice(0,5).map(r=>`<div class="xref-item"><span class="xref-icon">⬡</span><span><b>${esc(r.from)}</b> linked to ${r.to.map(esc).join(', ')}</span></div>`).join('');
+    cards.push(`<div class="xref-card"><div class="xref-title">Character Connections</div>${rows}</div>`);
+  }
+  if(intel.locLinks.length){
+    const rows=intel.locLinks.slice(0,5).map(r=>`<div class="xref-item"><span class="xref-icon">◎</span><span><b>${esc(r.char)}</b> in ${r.locs.map(esc).join(', ')}</span></div>`).join('');
+    cards.push(`<div class="xref-card"><div class="xref-title">Locations</div>${rows}</div>`);
+  }
+  el.innerHTML=cards.length
+    ? cards.join('')
+    : '<div class="xref-card"><span class="xref-empty">Link characters to chapters and locations — connections will map here automatically.</span></div>';
+}
+
+function renderHubRecent(){
+  const el=document.getElementById('hub-recent-list');
+  const items=[];
+  const projs=DB.getProjects().slice().sort((a,b)=>(b.lastEdited||0)-(a.lastEdited||0));
+  if(projs[0]) items.push({type:'story',id:projs[0].id,name:projs[0].name,icon:'✒',screen:'writer',ts:projs[0].lastEdited||0,meta:'Story'});
+  const chars=Object.values(DB.getChars()).sort((a,b)=>(b.savedAt||0)-(a.savedAt||0));
+  if(chars[0]) items.push({type:'char',id:chars[0].id,name:chars[0].name||'Unnamed',icon:'⬡',screen:'chars',ts:chars[0].savedAt||0,meta:chars[0].role||'Character'});
+  DB.getRecent().forEach(r=>{ if(!items.find(i=>i.type===r.type&&i.id===r.id)) items.push(r); });
+  items.sort((a,b)=>(b.ts||0)-(a.ts||0));
+  el.innerHTML='';
+  if(!items.length){
+    el.innerHTML='<div style="padding:8px 0;font-size:13px;color:var(--text-ghost);font-style:italic">Nothing yet — start writing or forge a character.</div>';
+    return;
+  }
+  items.slice(0,5).forEach(item=>{
+    const d=document.createElement('div');
+    d.className='hub-recent-item';
+    d.innerHTML=`<div class="hub-recent-icon">${item.icon}</div>
+      <div class="hub-recent-info">
+        <div class="hub-recent-name">${esc(item.name)}</div>
+        <div class="hub-recent-meta">${esc(item.meta||'')} · ${fmtRelative(item.ts)}</div>
+      </div>
+      <div class="hub-recent-arrow">›</div>`;
+    if(item.screen) d.onclick=()=>navTo(item.screen);
+    el.appendChild(d);
+  });
+}
+
+/* New Story */
+function openNewStoryOverlay(){
+  document.getElementById('ns-title').value='';
+  document.getElementById('ns-subtitle').value='';
+  document.getElementById('new-story-overlay').classList.add('visible');
+  setTimeout(()=>document.getElementById('ns-title').focus(),150);
+}
+function closeNewStoryOverlay(){ document.getElementById('new-story-overlay').classList.remove('visible') }
+function createNewStory(){
+  const title=document.getElementById('ns-title').value.trim();
+  const subtitle=document.getElementById('ns-subtitle').value.trim();
+  if(!title){ document.getElementById('ns-title').focus(); return; }
+  const id=genId('proj'), chId=genId('ch');
+  DB.upsertProject({id,name:title,
+    chapters:{[chId]:{id:chId,title:'Chapter 1',content:''}},
+    chapterOrder:[chId],
+    theme:DB.getTheme(),lastEdited:Date.now(),created:Date.now()
+  });
+  DB.setActive({projectId:id,title,subtitle});
+  closeNewStoryOverlay();
+  writerLoadProject(id);
+  navTo('writer');
+  sfToast('"'+title+'" created');
+}
+
+/* ── Voice Settings HTML builder ── */
+function buildVoiceSettingsHTML(){
+  const grouped = TTS.grouped();
+  const selName = TTS.selectedVoiceName || (TTS.getBestDefault()||{}).name || '';
+  const rate = TTS.rate;
+  const pitch = TTS.pitch;
+
+  /* Build the voice <select> */
+  let optionsHTML = '';
+  grouped.forEach(([langLabel, voices]) => {
+    optionsHTML += `<optgroup label="${esc(langLabel)}">`;
+    voices.forEach(v => {
+      const quality = v.localService ? '' : ' ☁';
+      const sel = v.name === selName ? ' selected' : '';
+      optionsHTML += `<option value="${esc(v.name)}"${sel}>${esc(v.name)}${quality}</option>`;
+    });
+    optionsHTML += `</optgroup>`;
+  });
+
+  if (!optionsHTML) {
+    optionsHTML = `<option value="">No voices available yet — open a story first</option>`;
+  }
+
+  return `
+  <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;font-family:'Rajdhani',sans-serif;font-weight:600">🔊 Read-Aloud Voice</div>
+  <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;line-height:1.6">Choose a voice for the ▶ reader. Voices marked ☁ are cloud-enhanced. Your selection is saved automatically.</div>
+  <select id="tts-voice-select" onchange="TTS.setVoice(this.value)"
+    style="width:100%;background:var(--bg-input);border:0.5px solid var(--border);border-radius:8px;padding:9px 10px;font-size:13px;font-family:inherit;color:var(--text-primary);outline:none;margin-bottom:10px;cursor:pointer">
+    ${optionsHTML}
+  </select>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px">
+    <div>
+      <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-ghost);margin-bottom:5px;font-family:'Rajdhani',sans-serif">Speed</div>
+      <div style="display:flex;align-items:center;gap:7px">
+        <input type="range" id="tts-rate" min="0.5" max="1.6" step="0.05" value="${rate}"
+          oninput="document.getElementById('tts-rate-val').textContent=parseFloat(this.value).toFixed(2);TTS.setRate(parseFloat(this.value))"
+          style="flex:1;accent-color:var(--accent)">
+        <span id="tts-rate-val" style="font-size:11px;color:var(--accent);font-family:'Rajdhani',sans-serif;min-width:30px">${rate.toFixed(2)}</span>
+      </div>
+    </div>
+    <div>
+      <div style="font-size:10px;letter-spacing:0.08em;text-transform:uppercase;color:var(--text-ghost);margin-bottom:5px;font-family:'Rajdhani',sans-serif">Pitch</div>
+      <div style="display:flex;align-items:center;gap:7px">
+        <input type="range" id="tts-pitch" min="0.5" max="2.0" step="0.05" value="${pitch}"
+          oninput="document.getElementById('tts-pitch-val').textContent=parseFloat(this.value).toFixed(2);TTS.setPitch(parseFloat(this.value))"
+          style="flex:1;accent-color:var(--accent)">
+        <span id="tts-pitch-val" style="font-size:11px;color:var(--accent);font-family:'Rajdhani',sans-serif;min-width:30px">${pitch.toFixed(2)}</span>
+      </div>
+    </div>
+  </div>
+  <button onclick="ttsPreview()" style="width:100%;padding:9px;border-radius:8px;background:var(--bg-secondary);border:0.5px solid var(--border);color:var(--text-muted);font-size:12px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;cursor:pointer;margin-top:2px">▶ Preview Voice</button>`;
+}
+
+function ttsPreview(){
+  if(!('speechSynthesis' in window)) return;
+  /* Save whatever is currently selected in the dropdown */
+  const select = document.getElementById('tts-voice-select');
+  if (select && select.value) TTS.setVoice(select.value);
+
+  function doPreview(){
+    /* getVoices() fresh in the same tick as speak() — required for Chrome/Brave */
+    const voices = window.speechSynthesis.getVoices();
+    if (voices.length) TTS.voices = voices;
+    const name = TTS.selectedVoiceName;
+    const voice = (name && voices.find(v => v.name === name)) || TTS.getBestDefault();
+    const utt = new SpeechSynthesisUtterance('The old lighthouse keeper watched the storm roll in, knowing tonight the sea would claim its toll.');
+    utt.rate = TTS.rate;
+    utt.pitch = TTS.pitch;
+    if(voice){
+      utt.voice = voice;
+      utt.lang  = voice.lang; /* Critical: without this Chrome ignores utt.voice entirely */
+    }
+    window.speechSynthesis.speak(utt);
+    sfToast('Previewing' + (voice ? ' · ' + voice.name.split(' ').slice(0,3).join(' ') : '') + '…', 2200);
+  }
+
+  /* cancel() then immediate speak() can be swallowed by Chrome — give it one tick */
+  window.speechSynthesis.cancel();
+  const voicesNow = window.speechSynthesis.getVoices();
+  if (voicesNow.length === 0) {
+    const prev = window.speechSynthesis.onvoiceschanged;
+    window.speechSynthesis.onvoiceschanged = () => {
+      TTS.loadVoices();
+      window.speechSynthesis.onvoiceschanged = prev;
+      setTimeout(doPreview, 50);
+    };
+    setTimeout(doPreview, 400);
+  } else {
+    TTS.voices = voicesNow;
+    setTimeout(doPreview, 50);
+  }
+}
+
+/* Hub Settings */
+function openHubSettings(){
+  const projs=DB.getProjects(), chars=DB.getChars();
+  let storyRows='';
+  projs.forEach(p=>{
+    const wc=Object.values(p.chapters||{}).reduce((m,ch)=>m+(ch.content||'').replace(/<[^>]+>/g,'').split(/\s+/).filter(Boolean).length,0);
+    storyRows+=`<div style="display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:0.5px solid var(--border-light)">
+      <div>
+        <div style="font-size:14px;color:var(--text-secondary)">${esc(p.name)}</div>
+        <div style="font-size:11px;color:var(--text-muted);font-style:italic">${wc.toLocaleString()} words · ${Object.keys(p.chapters||{}).length} chapters</div>
+      </div>
+      <button onclick="document.getElementById('hub-settings-overlay').classList.remove('visible');openRenameStoryOverlay('${p.id}')" style="background:none;border:0.5px solid var(--border);border-radius:7px;padding:6px 12px;cursor:pointer;color:var(--text-muted);font-size:12px;font-family:'Rajdhani',sans-serif;font-weight:600;text-transform:uppercase">Rename</button>
+    </div>`;
+  });
+  const savedKey=localStorage.getItem('sf_apikey')||'';
+  const maskedKey=savedKey?'sk-ant-\u2026'+savedKey.slice(-4):'';
+  const keyStatus=savedKey
+    ? '<div style="font-size:11px;color:var(--accent);margin-top:5px">\u2713 Key saved: '+maskedKey+'</div>'
+    : '<div style="font-size:11px;color:var(--text-ghost);margin-top:5px">No key saved yet</div>';
+  document.getElementById('hub-settings-rows').innerHTML=`
+    <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:6px;font-family:'Rajdhani',sans-serif;font-weight:600">Character Simulator</div>
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:8px;line-height:1.6">Paste your Anthropic API key to power the character simulator. Stored only on this device.</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input id="settings-api-key" type="password" placeholder="${maskedKey||'sk-ant-api03-\u2026'}"
+        style="flex:1;background:var(--bg-input);border:0.5px solid var(--border);border-radius:8px;padding:9px 12px;font-size:13px;font-family:'Courier Prime',monospace;color:var(--text-primary);outline:none;min-width:0">
+      <button onclick="saveApiKey()"
+        style="flex-shrink:0;background:var(--accent);color:var(--chip-sel-text);border:none;border-radius:8px;padding:9px 16px;font-size:12px;font-family:'Rajdhani',sans-serif;font-weight:600;letter-spacing:0.05em;cursor:pointer">Save</button>
+    </div>
+    ${keyStatus}
+    <div style="height:0.5px;background:var(--border);margin:14px 0 10px"></div>
+    ${(()=>{ try{ return buildVoiceSettingsHTML(); } catch(e){ return '<div style="font-size:12px;color:var(--text-muted);padding:4px 0">Voice settings unavailable on this browser.</div>'; } })()}
+    <div style="height:0.5px;background:var(--border);margin:14px 0 10px"></div>
+    <div style="font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;font-family:'Rajdhani',sans-serif;font-weight:600">Stories (${projs.length})</div>
+    ${storyRows}
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:0.5px solid var(--border-light)">
+      <div><div style="font-size:14px;color:var(--text-secondary)">Characters</div><div style="font-size:11px;color:var(--text-muted);font-style:italic">${Object.keys(chars).length} created</div></div>
+      <span style="font-size:13px;color:var(--accent);font-family:'Rajdhani',sans-serif;font-weight:600">${Object.keys(chars).length}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:0.5px solid var(--border-light)">
+      <div><div style="font-size:14px;color:var(--text-secondary)">Storage used</div><div style="font-size:11px;color:var(--text-muted);font-style:italic">Browser localStorage</div></div>
+      <span style="font-size:13px;color:var(--accent);font-family:'Rajdhani',sans-serif;font-weight:600">${DB.storageSize()}</span>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:0.5px solid var(--border-light)">
+      <div style="font-size:14px;color:var(--text-secondary)">Export backup (JSON)</div>
+      <button onclick="exportAll()" style="background:none;border:0.5px solid var(--border);border-radius:7px;padding:6px 12px;cursor:pointer;color:var(--text-muted);font-size:12px;font-family:'Rajdhani',sans-serif;font-weight:600;text-transform:uppercase">Export</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0">
+      <div style="font-size:14px;color:var(--text-secondary)">Clear recent history</div>
+      <button onclick="DB.clearRecent();renderHubRecent();document.getElementById('hub-settings-overlay').classList.remove('visible');sfToast('Cleared')" style="background:none;border:0.5px solid var(--border);border-radius:7px;padding:6px 12px;cursor:pointer;color:var(--text-muted);font-size:12px;font-family:'Rajdhani',sans-serif;font-weight:600;text-transform:uppercase">Clear</button>
+    </div>`;
+  document.getElementById('hub-settings-overlay').classList.add('visible');
+}
+function saveApiKey(){
+  const inp=document.getElementById('settings-api-key');
+  const val=(inp.value||'').trim();
+  if(!val){sfToast('Enter a key first');return;}
+  localStorage.setItem('sf_apikey',val);
+  inp.value='';
+  sfToast('API key saved \u2713');
+  openHubSettings();
+}
+
+function exportAll(){
+  const blob=new Blob([JSON.stringify({exported:new Date().toISOString(),projects:DB.getProjects(),characters:DB.getChars()},null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a'); a.href=url; a.download='storyforge-backup-'+Date.now()+'.json'; a.click();
+  URL.revokeObjectURL(url); sfToast('Backup downloaded');
+}
+
+let _renameStoryId=null;
+function openRenameStoryOverlay(projectId){
+  _renameStoryId=projectId;
+  const p=DB.getProject(projectId); if(!p) return;
+  document.getElementById('rs-title').value=p.name||'';
+  const active=DB.getActive();
+  document.getElementById('rs-subtitle').value=(active&&active.projectId===projectId&&active.subtitle)||'';
+  document.getElementById('rename-story-overlay').classList.add('visible');
+  setTimeout(()=>document.getElementById('rs-title').focus(),150);
+}
+function doRenameStory(){
+  const title=document.getElementById('rs-title').value.trim();
+  if(!title){document.getElementById('rs-title').focus();return;}
+  const subtitle=document.getElementById('rs-subtitle').value.trim();
+  const p=DB.getProject(_renameStoryId); if(!p) return;
+  p.name=title; DB.upsertProject(p);
+  const active=DB.getActive();
+  if(active&&active.projectId===_renameStoryId){
+    active.title=title; active.subtitle=subtitle; DB.setActive(active);
+  }
+  document.getElementById('rename-story-overlay').classList.remove('visible');
+  refreshHub();
+  if(W.projectId===_renameStoryId) document.getElementById('writer-proj-title').textContent=title;
+  sfToast('Story renamed');
+}
+
+
+/* ════════════════════════════════════════
+   WRITER
+   ════════════════════════════════════════ */
+const W={
+  projectId:null, chapterId:null,
+  dirty:false, speaking:false, focusMode:false,
+  fontScope:'selection', currentFont:'font-spectral', fontSize:16,
+  pageSize:'letter', stickies:[], customFonts:[],
+  keyboardVisible:false,
+  thesLinks:[
+    {name:'Power Thesaurus',url:'https://www.powerthesaurus.org/{word}/synonyms'},
+    {name:'Merriam-Webster', url:'https://www.merriam-webster.com/thesaurus/{word}'},
+    {name:'Thesaurus.com',   url:'https://www.thesaurus.com/browse/{word}'}
+  ],
+  autoTimer:null
+};
+
+const FONT_GENRES={
+  literary:[
+    {cls:'font-spectral',   label:'Spectral',        prev:'The fog settled…'},
+    {cls:'font-baskerville',label:'Baskerville',      prev:'A quiet resolve…'},
+    {cls:'font-crimson',    label:'Crimson Pro',      prev:'She remembered…'},
+    {cls:'font-imfell',     label:'IM Fell English',  prev:'The letter began…'},
+    {cls:'font-playfair',   label:'Playfair Display', prev:'One last time…'}
+  ],
+  scifi:[
+    {cls:'font-sharetech',  label:'Share Tech Mono',  prev:'SIGNAL LOST'},
+    {cls:'font-rajdhani',   label:'Rajdhani',         prev:'SECTOR 7 CLEAR'},
+    {cls:'font-courier',    label:'Courier Prime',    prev:'// transmission'},
+    {cls:'font-cinzel',     label:'Cinzel',           prev:'THE EXPANSE'},
+    {cls:'font-spectral',   label:'Spectral',         prev:'Colony ship drifted…'}
+  ],
+  fantasy:[
+    {cls:'font-cinzel',     label:'Cinzel',           prev:'The ancient rune…'},
+    {cls:'font-fraktur',    label:'Fraktur',          prev:'In elder days…'},
+    {cls:'font-imfell',     label:'IM Fell English',  prev:'By moonrise…'},
+    {cls:'font-baskerville',label:'Baskerville',      prev:'The wizard spoke…'},
+    {cls:'font-playfair',   label:'Playfair Display', prev:'Dragon fire…'}
+  ],
+  romance:[
+    {cls:'font-playfair',   label:'Playfair Display', prev:'She caught his eye…'},
+    {cls:'font-crimson',    label:'Crimson Pro',      prev:'Her heart raced…'},
+    {cls:'font-spectral',   label:'Spectral',         prev:'A stolen moment…'},
+    {cls:'font-baskerville',label:'Baskerville',      prev:'The letter waited…'},
+    {cls:'font-imfell',     label:'IM Fell English',  prev:'Unspoken words…'}
+  ]
+};
+let curFontGenre='literary';
+
+function writerActivate(){
+  // Show float nav (keyboard-check will refine visibility)
+  const floatNav=document.getElementById('writer-float-nav');
+  if(!W.focusMode) floatNav.classList.add('visible');
+  const active=DB.getActive();
+  if(active&&active.projectId){
+    if(W.projectId!==active.projectId) writerLoadProject(active.projectId);
+  } else {
+    const projs=DB.getProjects();
+    if(projs.length) writerLoadProject(projs[0].id); else writerShowEmpty();
+  }
+}
+
+function writerLoadProject(projectId){
+  const project=DB.getProject(projectId); if(!project) return;
+  W.projectId=projectId;
+  W.stickies=project.stickies||[];
+  W.customFonts=project.customFonts||[];
+  document.getElementById('writer-proj-title').textContent=project.name;
+  const order=project.chapterOrder||Object.keys(project.chapters||{});
+  const chId=project.lastChapter||order[0];
+  if(chId&&(project.chapters||{})[chId]) writerLoadChapter(chId);
+  if(project.lastContent){
+    const snip=project.lastContent.replace(/<[^>]+>/g,'').trim().slice(-120);
+    if(snip){
+      document.getElementById('reentry-text').textContent='…'+snip;
+      document.getElementById('reentry-banner').classList.remove('hidden');
+    }
+  }
+  renderFontPanel();
+  setDirty(false);
+}
+
+function writerLoadChapter(chapterId){
+  const project=DB.getProject(W.projectId); if(!project) return;
+  if(W.chapterId&&W.chapterId!==chapterId) writerSaveChapter();
+  W.chapterId=chapterId;
+  const ch=(project.chapters||{})[chapterId]||{};
+  document.getElementById('editor').innerHTML=ch.content||'';
+  const order=project.chapterOrder||Object.keys(project.chapters||{});
+  const idx=order.indexOf(chapterId);
+  document.getElementById('ch-label-num').textContent=(idx>=0?idx+1:'?')+(ch.title?' · '+ch.title:'');
+  updateWordCount(); updateProgressBar();
+  clearInterval(W.autoTimer);
+  W.autoTimer=setInterval(()=>writerSave(true),30000);
+}
+
+function writerShowEmpty(){
+  document.getElementById('writer-proj-title').textContent='No story open';
+  document.getElementById('editor').innerHTML='<p style="color:var(--text-ghost);font-style:italic;text-align:center;padding-top:60px">Create a story from the Hub tab to begin writing.</p>';
+}
+
+function writerSaveChapter(){
+  if(!W.projectId||!W.chapterId) return;
+  const project=DB.getProject(W.projectId); if(!project) return;
+  const content=document.getElementById('editor').innerHTML;
+  project.chapters=project.chapters||{};
+  project.chapters[W.chapterId]=project.chapters[W.chapterId]||{};
+  project.chapters[W.chapterId].content=content;
+  project.lastEdited=Date.now();
+  project.lastChapter=W.chapterId;
+  project.lastContent=content;
+  project.stickies=W.stickies;
+  project.customFonts=W.customFonts;
+  DB.upsertProject(project);
+  DB.touchRecent({type:'story',id:W.projectId,name:project.name,icon:'✒',screen:'writer',ts:Date.now(),meta:'Story'});
+}
+
+function writerSave(silent){
+  writerSaveChapter(); setDirty(false);
+  if(!silent) sfToast('Saved ✓');
+}
+
+function writerOnInput(){ setDirty(true); updateWordCount(); updateProgressBar(); }
+function writerOnBlur(){ if(W.dirty) writerSave(true); }
+
+function setDirty(d){
+  W.dirty=d;
+  const ind=document.getElementById('save-indicator');
+  if(d){ind.textContent='unsaved';ind.classList.add('unsaved')}
+  else {ind.textContent='saved ✓';ind.classList.remove('unsaved')}
+}
+
+function updateWordCount(){
+  const t=document.getElementById('editor').innerText||'';
+  document.getElementById('word-count').textContent=t.trim().split(/\s+/).filter(Boolean).length.toLocaleString()+' words';
+}
+
+function updateProgressBar(){
+  if(!W.projectId) return;
+  const p=DB.getProject(W.projectId); if(!p) return;
+  const order=p.chapterOrder||Object.keys(p.chapters||{});
+  const idx=order.indexOf(W.chapterId);
+  const pct=order.length>1?Math.round(((idx+0.5)/order.length)*100):50;
+  document.getElementById('writer-prog-fill').style.width=pct+'%';
+}
+
+function execFmt(cmd){ document.getElementById('editor').focus(); document.execCommand(cmd,false,null); }
+
+let _focusRevealTimer=null;
+function focusReveal(){
+  // If already revealed: tapping again exits focus mode entirely
+  if(document.body.classList.contains('focus-reveal')){
+    toggleFocusMode(); return;
+  }
+  document.body.classList.add('focus-reveal');
+  clearTimeout(_focusRevealTimer);
+  // Auto-hide controls after 3.5s if user doesn't interact
+  _focusRevealTimer=setTimeout(()=>document.body.classList.remove('focus-reveal'),3500);
+}
+
+function toggleFocusMode(){
+  W.focusMode=!W.focusMode;
+  document.body.classList.toggle('focus-mode',W.focusMode);
+  document.body.classList.remove('focus-reveal');
+  clearTimeout(_focusRevealTimer);
+  document.getElementById('focus-btn').classList.toggle('active',W.focusMode);
+  // Float nav: hide in focus mode, restore when exiting
+  const floatNav=document.getElementById('writer-float-nav');
+  if(W.focusMode){floatNav.classList.remove('visible');}
+  else{if(!W.keyboardVisible) floatNav.classList.add('visible');}
+}
+
+/* ════════════════════════════════════════
+   TTS VOICE SYSTEM
+   ════════════════════════════════════════ */
+const TTS = {
+  voices: [],
+  selectedVoiceName: localStorage.getItem('sf_tts_voice') || '',
+  rate: parseFloat(localStorage.getItem('sf_tts_rate') || '0.92'),
+  pitch: parseFloat(localStorage.getItem('sf_tts_pitch') || '1.0'),
+
+  loadVoices() {
+    const v = window.speechSynthesis.getVoices();
+    if (v.length) this.voices = v;
+    return this.voices;
+  },
+
+  /* Pick a good realistic default on first use */
+  getBestDefault() {
+    const voices = this.voices.length ? this.voices : window.speechSynthesis.getVoices();
+    const priorities = [
+      v => /google us english/i.test(v.name),
+      v => /microsoft (zira|jenny|aria|guy|davis|tony|ana)/i.test(v.name),
+      v => /google uk english female/i.test(v.name),
+      v => /google uk english male/i.test(v.name),
+      v => v.lang === 'en-US' && v.localService,
+      v => v.lang === 'en-US',
+      v => /^en/.test(v.lang),
+    ];
+    for (const test of priorities) {
+      const match = voices.find(test);
+      if (match) return match;
+    }
+    return voices[0] || null;
+  },
+
+  /* Core: get the voice object to actually use right now.
+     MUST be called at speak-time (not stored across async gaps) because
+     Chrome's SpeechSynthesisVoice objects become stale if stored. */
+  resolveVoice() {
+    /* Always call getVoices() fresh at speak-time — this is the only
+       reliable way to get live voice objects in Chrome */
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return null;
+    this.voices = voices; // keep cache in sync
+    const name = this.selectedVoiceName;
+    if (name) {
+      const found = voices.find(v => v.name === name);
+      if (found) return found;
+    }
+    /* No saved name or saved voice no longer available — use best default */
+    const def = this.getBestDefault();
+    if (def && !this.selectedVoiceName) {
+      this.selectedVoiceName = def.name;
+      localStorage.setItem('sf_tts_voice', def.name);
+    }
+    return def;
+  },
+
+  setVoice(name) {
+    this.selectedVoiceName = name;
+    localStorage.setItem('sf_tts_voice', name);
+  },
+  setRate(r)  { this.rate = r;  localStorage.setItem('sf_tts_rate', r); },
+  setPitch(p) { this.pitch = p; localStorage.setItem('sf_tts_pitch', p); },
+
+  /* Group voices by language for the settings picker */
+  grouped() {
+    const voices = window.speechSynthesis.getVoices();
+    if (voices.length) this.voices = voices;
+    const list = this.voices;
+    const map = {};
+    let dn = null;
+    try { if (typeof Intl !== 'undefined' && Intl.DisplayNames) dn = new Intl.DisplayNames(['en'], {type:'language'}); } catch(e) {}
+    list.forEach(v => {
+      const lang = v.lang || '';
+      const base = lang.split('-')[0];
+      let label = lang || 'Unknown';
+      if (dn && base) { try { label = dn.of(base) || lang || 'Unknown'; } catch(e) {} }
+      const key = label + (base ? ' (' + base.toUpperCase() + ')' : '');
+      if (!map[key]) map[key] = [];
+      map[key].push(v);
+    });
+    return Object.entries(map).sort((a,b) => {
+      const aEn = /english/i.test(a[0]);
+      const bEn = /english/i.test(b[0]);
+      if (aEn && !bEn) return -1;
+      if (!aEn && bEn) return 1;
+      return a[0].localeCompare(b[0]);
+    });
+  }
+};
+
+/* Load voices — Chrome fires onvoiceschanged asynchronously; Firefox/Safari load synchronously */
+if ('speechSynthesis' in window) {
+  const _rebuildVoiceSelect = () => {
+    TTS.loadVoices();
+    /* Rebuild the voice selector if the settings panel is open */
+    const sel = document.getElementById('tts-voice-select');
+    if (sel) {
+      const grouped = TTS.grouped();
+      const curName = TTS.selectedVoiceName;
+      let optionsHTML = '';
+      grouped.forEach(([langLabel, voices]) => {
+        optionsHTML += `<optgroup label="${esc(langLabel)}">`;
+        voices.forEach(v => {
+          const quality = v.localService ? '' : ' ☁';
+          const selected = v.name === curName ? ' selected' : '';
+          optionsHTML += `<option value="${esc(v.name)}"${selected}>${esc(v.name)}${quality}</option>`;
+        });
+        optionsHTML += `</optgroup>`;
+      });
+      if (optionsHTML) sel.innerHTML = optionsHTML;
+    }
+  };
+  window.speechSynthesis.onvoiceschanged = _rebuildVoiceSelect;
+  TTS.loadVoices();
+}
+
+function speakText(){
+  if(!('speechSynthesis' in window)){sfToast('TTS not available');return}
+  if(W.speaking){
+    window.speechSynthesis.cancel();
+    W.speaking=false;
+    document.getElementById('speak-btn').classList.remove('active');
+    return;
+  }
+  const sel=window.getSelection();
+  const text=(sel&&sel.toString().trim())||document.getElementById('editor').innerText;
+  if(!text.trim()){sfToast('Nothing to read');return}
+
+  function doSpeak(){
+    /* getVoices() must be called fresh in the same tick as speak() */
+    const voices = window.speechSynthesis.getVoices();
+    if (voices.length) TTS.voices = voices;
+    const name = TTS.selectedVoiceName;
+    const voice = (name && voices.find(v => v.name === name)) || TTS.getBestDefault();
+    const utt=new SpeechSynthesisUtterance(text);
+    utt.rate = TTS.rate;
+    utt.pitch = TTS.pitch;
+    if(voice){
+      utt.voice = voice;
+      utt.lang  = voice.lang; /* Critical: without this Chrome/Brave ignores utt.voice */
+    }
+    utt.onend=()=>{ W.speaking=false; document.getElementById('speak-btn').classList.remove('active'); };
+    utt.onerror=()=>{ W.speaking=false; document.getElementById('speak-btn').classList.remove('active'); };
+    window.speechSynthesis.speak(utt);
+    W.speaking=true;
+    document.getElementById('speak-btn').classList.add('active');
+    sfToast('Reading' + (voice ? ' · ' + voice.name.split(' ').slice(0,3).join(' ') : '') + '…', 1800);
+  }
+
+  const voicesNow = window.speechSynthesis.getVoices();
+  if (voicesNow.length === 0) {
+    const prev = window.speechSynthesis.onvoiceschanged;
+    window.speechSynthesis.onvoiceschanged = () => {
+      TTS.loadVoices();
+      window.speechSynthesis.onvoiceschanged = prev;
+      doSpeak();
+    };
+    setTimeout(() => { if(!W.speaking) doSpeak(); }, 400);
+  } else {
+    TTS.voices = voicesNow;
+    doSpeak();
+  }
+}
+
+/* Chapters */
+function openChapterPanel(){ renderChapterList(); openPanel('chapter-panel'); }
+function renderChapterList(){
+  const project=DB.getProject(W.projectId);
+  const el=document.getElementById('chapter-list-el'); el.innerHTML='';
+  if(!project) return;
+  const order=project.chapterOrder||Object.keys(project.chapters||{});
+  order.forEach(chId=>{
+    const ch=(project.chapters||{})[chId]||{};
+    const wc=(ch.content||'').replace(/<[^>]+>/g,'').split(/\s+/).filter(Boolean).length;
+    const d=document.createElement('div');
+    d.className='ch-item'+(chId===W.chapterId?' cur':'');
+    // Chapter name — tap to select, long-press/double-tap to rename
+    const nameSpan=document.createElement('span');
+    nameSpan.className='ch-item-name';
+    nameSpan.textContent=ch.title||'Untitled';
+    nameSpan.title='Double-tap to rename';
+    let tapTimer=null;
+    nameSpan.addEventListener('click',e=>{
+      if(tapTimer){
+        // double-tap → rename
+        clearTimeout(tapTimer); tapTimer=null;
+        e.stopPropagation();
+        startChapterRename(chId,nameSpan,d);
+      } else {
+        tapTimer=setTimeout(()=>{
+          tapTimer=null;
+          writerLoadChapter(chId); closeAllPanels();
+        },260);
+      }
+    });
+    const wcSpan=document.createElement('span');
+    wcSpan.className='ch-item-wc'; wcSpan.textContent=wc.toLocaleString()+' w';
+    // Rename button (pencil icon)
+    const ren=document.createElement('button');
+    ren.className='ch-item-del'; ren.textContent='✎'; ren.title='Rename';
+    ren.style.color='var(--text-muted)';
+    ren.onclick=e=>{ e.stopPropagation(); startChapterRename(chId,nameSpan,d); };
+    const del=document.createElement('button'); del.className='ch-item-del'; del.textContent='✕'; del.title='Delete';
+    del.onclick=e=>{ e.stopPropagation(); deleteChapter(chId); };
+    d.appendChild(nameSpan); d.appendChild(wcSpan); d.appendChild(ren); d.appendChild(del);
+    d.onclick=()=>{ writerLoadChapter(chId); closeAllPanels(); };
+    el.appendChild(d);
+  });
+}
+
+function startChapterRename(chId,nameSpan,rowEl){
+  rowEl.onclick=null; // disable row click while editing
+  const inp=document.createElement('input');
+  inp.value=nameSpan.textContent;
+  inp.className='new-ch-input';
+  inp.style.cssText='flex:1;margin:0;font-size:14px;padding:4px 8px';
+  nameSpan.replaceWith(inp);
+  inp.focus(); inp.select();
+  function commit(){
+    const val=inp.value.trim()||nameSpan.textContent;
+    const project=DB.getProject(W.projectId); if(!project) return;
+    if(project.chapters[chId]) project.chapters[chId].title=val;
+    DB.upsertProject(project);
+    if(W.chapterId===chId){
+      const order=project.chapterOrder||Object.keys(project.chapters);
+      const idx=order.indexOf(chId);
+      document.getElementById('ch-label-num').textContent=(idx>=0?idx+1:'?')+' · '+val;
+    }
+    renderChapterList();
+  }
+  inp.addEventListener('keydown',e=>{ if(e.key==='Enter'){e.preventDefault();commit();} if(e.key==='Escape') renderChapterList(); });
+  inp.addEventListener('blur',commit,{once:true});
+}
+function addChapter(){
+  const inp=document.getElementById('new-ch-input');
+  const title=inp.value.trim()||'Chapter '+(Object.keys((DB.getProject(W.projectId)||{}).chapters||{}).length+1);
+  inp.value='';
+  const project=DB.getProject(W.projectId); if(!project) return;
+  const chId=genId('ch');
+  project.chapters=project.chapters||{};
+  project.chapters[chId]={id:chId,title,content:''};
+  project.chapterOrder=project.chapterOrder||Object.keys(project.chapters);
+  project.chapterOrder.push(chId);
+  DB.upsertProject(project); renderChapterList();
+}
+let _pendingDeleteChapterId=null;
+function deleteChapter(chId){
+  const project=DB.getProject(W.projectId); if(!project) return;
+  if(Object.keys(project.chapters||{}).length<=1){sfToast('Need at least one chapter');return}
+  _pendingDeleteChapterId=chId;
+  document.getElementById('confirm-del-chapter-overlay').classList.add('visible');
+}
+function doChapterDelete(){
+  const chId=_pendingDeleteChapterId; if(!chId) return;
+  _pendingDeleteChapterId=null;
+  document.getElementById('confirm-del-chapter-overlay').classList.remove('visible');
+  const project=DB.getProject(W.projectId); if(!project) return;
+  delete project.chapters[chId];
+  project.chapterOrder=(project.chapterOrder||[]).filter(id=>id!==chId);
+  if(W.chapterId===chId) writerLoadChapter(project.chapterOrder[0]);
+  DB.upsertProject(project); renderChapterList();
+}
+function prevChapter(){
+  const p=DB.getProject(W.projectId); if(!p) return;
+  const order=p.chapterOrder||Object.keys(p.chapters||{}), idx=order.indexOf(W.chapterId);
+  if(idx>0) writerLoadChapter(order[idx-1]);
+}
+function nextChapter(){
+  const p=DB.getProject(W.projectId); if(!p) return;
+  const order=p.chapterOrder||Object.keys(p.chapters||{}), idx=order.indexOf(W.chapterId);
+  if(idx<order.length-1) writerLoadChapter(order[idx+1]);
+}
+
+/* Font panel — saved selection so tapping panel doesn't lose the range */
+let _savedRange=null;
+
+function saveSelection(){
+  const sel=window.getSelection();
+  if(sel&&sel.rangeCount>0&&!sel.isCollapsed){
+    _savedRange=sel.getRangeAt(0).cloneRange();
+  }
+  // If nothing selected, keep whatever was saved before
+}
+
+function restoreSelection(){
+  if(!_savedRange) return false;
+  const sel=window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(_savedRange);
+  return true;
+}
+
+function hasSavedSelection(){ return !!_savedRange && !_savedRange.collapsed; }
+
+function clearSavedSelection(){ _savedRange=null; }
+
+/* Wrap selection in a <span> with given styles, merging with existing spans cleanly.
+   Works directly off _savedRange — never calls restoreSelection() / sel.addRange()
+   while the font panel is open, because addRange on Android triggers the keyboard. */
+function applyStylesToSelection(styles){
+  if(!hasSavedSelection()){
+    sfToast('Select text first');
+    return false;
+  }
+  const range=_savedRange;
+  const ed=document.getElementById('editor');
+  if(!ed.contains(range.commonAncestorContainer)) return false;
+
+  // Walk fragment: merge styles onto existing spans, wrap plain text nodes
+  function styleNode(node){
+    if(node.nodeType===Node.TEXT_NODE){
+      if(!node.textContent) return node;
+      const sp=document.createElement('span');
+      Object.assign(sp.style, styles);
+      sp.appendChild(node.cloneNode());
+      return sp;
+    }
+    if(node.nodeType===Node.ELEMENT_NODE){
+      Object.assign(node.style, styles);
+      return node;
+    }
+    return node;
+  }
+
+  // Clone range to avoid mutating _savedRange before extract
+  const workRange=range.cloneRange();
+  const frag=workRange.extractContents();
+
+  const wrapper=document.createElement('span');
+  Array.from(frag.childNodes).forEach(n=>wrapper.appendChild(styleNode(n)));
+
+  workRange.insertNode(wrapper);
+
+  // Update _savedRange to cover the new wrapper (no sel.addRange — no keyboard)
+  const newRange=document.createRange();
+  newRange.selectNodeContents(wrapper);
+  _savedRange=newRange;
+
+  setDirty(true);
+  return true;
+}
+
+function openFontPanel(){
+  saveSelection(); // capture range FIRST — must happen before blur
+
+  // Blur the editor to dismiss any open keyboard.
+  // We do NOT toggle contenteditable — that itself triggers the keyboard.
+  // Instead, CSS pointer-events:none on the editor (via body.font-panel-open)
+  // blocks all taps on the editor while the panel is open.
+  document.getElementById('editor').blur();
+
+  // Size the dismiss zone to cover the topbar row
+  const tb=document.getElementById('writer-topbar');
+  const tbRect=tb.getBoundingClientRect();
+  const dz=document.getElementById('font-dismiss-zone');
+  dz.style.top=tbRect.top+'px';
+  dz.style.height=tbRect.height+'px';
+
+  document.body.classList.add('font-panel-open');
+  const hasSel=hasSavedSelection();
+  if(hasSel && W.fontScope!=='selection') setFontScope('selection');
+  renderFontPanel();
+  openPanel('font-panel');
+}
+
+function closeFontPanelMode(){
+  // Tap on dismiss zone: close panel and return to normal writing
+  // Simply remove the body class — CSS automatically restores pointer-events
+  document.body.classList.remove('font-panel-open');
+  closePanel('font-panel');
+  clearSavedSelection();
+}
+
+function renderFontPanel(){
+  const hasSel=hasSavedSelection();
+  /* genre tabs */
+  const tabs=document.getElementById('font-genre-tabs'); tabs.innerHTML='';
+  Object.keys(FONT_GENRES).forEach(g=>{
+    const btn=document.createElement('button');
+    btn.className='genre-tab'+(g===curFontGenre?' active':'');
+    btn.textContent=g.charAt(0).toUpperCase()+g.slice(1);
+    btn.onclick=()=>{ curFontGenre=g; renderFontPanel(); };
+    tabs.appendChild(btn);
+  });
+  /* font list */
+  const sc=document.getElementById('font-scroll'); sc.innerHTML='';
+
+  // Selection hint banner
+  if(W.fontScope==='selection'){
+    const hint=document.createElement('div');
+    hint.style.cssText='font-size:11px;color:var(--text-muted);font-style:italic;margin-bottom:8px;padding:6px 10px;background:var(--accent-glow);border-radius:8px;border:0.5px solid var(--accent-dim)';
+    hint.textContent=hasSel
+      ? '✓ Selection saved — tap a font to apply it'
+      : 'No selection — select text in the editor first, then open Font';
+    sc.appendChild(hint);
+  }
+
+  (FONT_GENRES[curFontGenre]||[]).forEach(f=>{
+    const d=document.createElement('div');
+    d.className='font-row'+(W.currentFont===f.cls&&W.fontScope!=='selection'?' selected':'');
+    d.innerHTML=`<span class="font-preview ${f.cls}" style="font-size:${Math.min(W.fontSize,18)}px">${f.prev}</span><span class="font-name-lbl">${f.label}</span>`;
+    d.onclick=()=>{
+      if(W.fontScope==='selection'){
+        // Map CSS class to actual font-family value
+        const fontFamilyMap={
+          'font-spectral':"'Spectral',Georgia,serif",
+          'font-playfair':"'Playfair Display','Times New Roman',serif",
+          'font-imfell':"'IM Fell English',Georgia,serif",
+          'font-crimson':"'Crimson Pro',Georgia,serif",
+          'font-baskerville':"'Libre Baskerville',Georgia,serif",
+          'font-courier':"'Courier Prime','Courier New',monospace",
+          'font-rajdhani':"'Rajdhani',sans-serif",
+          'font-sharetech':"'Share Tech Mono',monospace",
+          'font-cinzel':"'Cinzel',serif",
+          'font-fraktur':"'UnifrakturMaguntia',cursive"
+        };
+        const ff=fontFamilyMap[f.cls]||f.cls;
+        if(applyStylesToSelection({fontFamily:ff})){
+          W.currentFont=f.cls;
+          sfToast('Font applied to selection');
+          renderFontPanel();
+        }
+      } else {
+        W.currentFont=f.cls;
+        applyFont(f.cls);
+        renderFontPanel();
+      }
+    };
+    sc.appendChild(d);
+  });
+
+  /* custom fonts */
+  W.customFonts.filter(cf=>cf.status==='loaded').forEach(cf=>{
+    const d=document.createElement('div');
+    d.className='font-row'+(W.currentFont===cf.name&&W.fontScope!=='selection'?' selected':'');
+    d.innerHTML=`<span class="font-preview" style="font-family:'${cf.name}',Georgia,serif;font-size:${Math.min(W.fontSize,18)}px">Custom sample…</span><span class="font-name-lbl">${esc(cf.name)}</span>`;
+    d.onclick=()=>{
+      if(W.fontScope==='selection'){
+        if(applyStylesToSelection({fontFamily:"'"+cf.name+"',Georgia,serif"})){
+          W.currentFont=cf.name;
+          sfToast('Font applied to selection');
+          renderFontPanel();
+        }
+      } else {
+        W.currentFont=cf.name;
+        applyCustomFont(cf.name);
+        renderFontPanel();
+      }
+    };
+    sc.appendChild(d);
+  });
+
+  document.getElementById('font-size-slider').value=W.fontSize;
+  // Update size-chip highlights
+  const sizeMap={14:'S',16:'M',19:'L',22:'XL'};
+  document.querySelectorAll('.size-chip').forEach(c=>c.classList.toggle('on',parseInt(c.textContent)===W.fontSize||sizeMap[W.fontSize]===c.textContent));
+  renderCustomFontList();
+}
+
+function setFontScope(s){
+  W.fontScope=s;
+  ['selection','page','story'].forEach(x=>document.getElementById('scope-'+x).classList.toggle('active',x===s));
+  if(s==='selection') saveSelection();
+  renderFontPanel();
+}
+
+function applyFont(cls){
+  const ed=document.getElementById('editor');
+  if(W.fontScope==='page') ed.className=cls;
+  else if(W.fontScope==='story'){
+    // Apply to all chapters on load; store preference
+    ed.className=cls;
+  }
+}
+
+function applyCustomFont(name){
+  document.getElementById('editor').style.fontFamily="'"+name+"',Georgia,serif";
+}
+
+function applyFontSize(size){
+  W.fontSize=parseInt(size);
+  document.getElementById('font-size-slider').value=W.fontSize;
+  // Refresh size chip highlights
+  const sizeMap={14:'S',16:'M',19:'L',22:'XL'};
+  document.querySelectorAll('.size-chip').forEach(c=>c.classList.toggle('on',parseInt(c.textContent)===W.fontSize||sizeMap[W.fontSize]===c.textContent));
+
+  if(W.fontScope==='selection'){
+    if(!hasSavedSelection()){
+      sfToast('Select text first to resize just that text');
+      return;
+    }
+    if(applyStylesToSelection({fontSize:W.fontSize+'px'})){
+      sfToast('Size applied to selection');
+    }
+  } else if(W.fontScope==='page'){
+    document.getElementById('editor').style.fontSize=W.fontSize+'px';
+  } else {
+    // story scope
+    document.getElementById('editor').style.fontSize=W.fontSize+'px';
+  }
+}
+function addCustomFont(){
+  const inp=document.getElementById('font-url-input'), name=inp.value.trim(); if(!name) return;
+  inp.value='';
+  const st=document.getElementById('font-add-status');
+  st.textContent='Loading "'+name+'"…'; st.style.color='var(--text-muted)';
+  const link=document.createElement('link'); link.rel='stylesheet';
+  link.href='https://fonts.googleapis.com/css2?family='+name.replace(/\s+/g,'+')+'&display=swap';
+  link.onload=()=>{
+    const test=document.createElement('span');
+    test.style.cssText='position:absolute;visibility:hidden;font-family:"'+name+'",monospace;font-size:40px';
+    test.textContent='mmmmm'; document.body.appendChild(test);
+    const w1=test.offsetWidth; test.style.fontFamily='monospace'; const w2=test.offsetWidth;
+    document.body.removeChild(test);
+    const ok=w1!==w2;
+    W.customFonts.push({name,status:ok?'loaded':'fail'});
+    st.textContent=ok?'✓ "'+name+'" loaded!':'⚠ Not found on Google Fonts';
+    st.style.color=ok?'var(--accent)':'#c8a870';
+    renderCustomFontList(); renderFontPanel();
+    setTimeout(()=>{ st.textContent=''; },5000);
+  };
+  link.onerror=()=>{ st.textContent='✕ Could not load'; st.style.color='#c07070'; };
+  document.head.appendChild(link);
+}
+function renderCustomFontList(){
+  const el=document.getElementById('custom-font-list');
+  if(!W.customFonts.length){ el.innerHTML='<div style="font-size:11px;color:var(--text-ghost);text-align:center;padding:8px 0">No custom fonts added</div>'; return; }
+  el.innerHTML='';
+  W.customFonts.forEach((cf,i)=>{
+    const d=document.createElement('div');
+    d.style.cssText='display:flex;align-items:center;gap:8px;padding:6px 0;font-size:12px;color:var(--text-muted)';
+    d.innerHTML=`<span style="flex:1">${esc(cf.name)}</span><span>${cf.status==='loaded'?'✓':'⚠'}</span>`;
+    const del=document.createElement('button');
+    del.textContent='✕'; del.style.cssText='background:none;border:none;cursor:pointer;color:var(--text-ghost);font-size:14px';
+    del.onclick=()=>{ W.customFonts.splice(i,1); renderCustomFontList(); };
+    d.appendChild(del); el.appendChild(d);
+  });
+}
+
+/* Thesaurus panel */
+function openThesPanel(){
+  const sel=window.getSelection();
+  const word=sel?sel.toString().trim().toLowerCase().replace(/[^a-z\-']/g,''):'';
+  document.getElementById('sel-word-display').textContent=word?'"'+word+'"':'(select a word first)';
+  renderThesLinks(word); openPanel('thes-panel');
+}
+function renderThesLinks(word){
+  const el=document.getElementById('thes-links-list'); el.innerHTML='';
+  W.thesLinks.forEach((lnk,i)=>{
+    const d=document.createElement('div'); d.className='thes-link-row';
+    d.innerHTML=`<span class="thes-link-name">${esc(lnk.name)}</span><span class="thes-link-url">${esc(lnk.url.replace('{word}',word||'word'))}</span>`;
+    d.onclick=()=>{ if(!word){sfToast('Select a word first');return} window.open(lnk.url.replace('{word}',encodeURIComponent(word)),'_blank'); };
+    const del=document.createElement('button'); del.className='thes-del'; del.textContent='✕';
+    del.onclick=e=>{ e.stopPropagation(); W.thesLinks.splice(i,1); renderThesLinks(word); };
+    d.appendChild(del); el.appendChild(d);
+  });
+}
+function addThesLink(){
+  const name=document.getElementById('new-link-name').value.trim();
+  const url=document.getElementById('new-link-url').value.trim();
+  if(!name||!url){sfToast('Enter both label and URL');return}
+  W.thesLinks.push({name,url});
+  document.getElementById('new-link-name').value=''; document.getElementById('new-link-url').value='';
+  const word=document.getElementById('sel-word-display').textContent.replace(/["""]/g,'').trim();
+  renderThesLinks(word);
+}
+
+/* Stickies */
+function openStickyPanel(){ renderStickies(); openPanel('sticky-panel'); }
+function renderStickies(){
+  const el=document.getElementById('sticky-list-el'); el.innerHTML='';
+  W.stickies.forEach((s,i)=>{
+    const d=document.createElement('div'); d.className='sticky-entry';
+    d.innerHTML='<span style="flex:1">'+esc(s)+'</span>';
+    const del=document.createElement('button'); del.className='sticky-del'; del.textContent='✕';
+    del.onclick=()=>{ W.stickies.splice(i,1); renderStickies(); };
+    d.appendChild(del); el.appendChild(d);
+  });
+}
+function addSticky(){
+  const inp=document.getElementById('sticky-inp'), val=inp.value.trim(); if(!val) return;
+  W.stickies.unshift(val); inp.value=''; renderStickies();
+}
+
+/* Print panel */
+const PAGE_DIMS={
+  'letter':{ratio:'1/1.294',label:'Letter 8.5×11"'},
+  'A4'    :{ratio:'1/1.414',label:'A4 210×297mm'},
+  '5x7'   :{ratio:'5/7',    label:'5×7" gift copy'},
+  '6x9'   :{ratio:'6/9',    label:'6×9" trade paperback'}
+};
+function openPrintPanel(){
+  const chipsEl=document.getElementById('page-chips-el'); chipsEl.innerHTML='';
+  Object.entries(PAGE_DIMS).forEach(([size,dim])=>{
+    const btn=document.createElement('button');
+    btn.className='page-chip'+(W.pageSize===size?' on':'');
+    btn.textContent=dim.label;
+    btn.onclick=()=>{
+      W.pageSize=size;
+      chipsEl.querySelectorAll('.page-chip').forEach(c=>c.classList.remove('on')); btn.classList.add('on');
+      document.getElementById('print-preview-frame').style.aspectRatio=dim.ratio;
+      document.getElementById('print-size-lbl').textContent=dim.label;
+    };
+    chipsEl.appendChild(btn);
+  });
+  const dim=PAGE_DIMS[W.pageSize]||PAGE_DIMS['letter'];
+  document.getElementById('print-size-lbl').textContent=dim.label;
+  document.getElementById('print-preview-frame').style.aspectRatio=dim.ratio;
+  const project=DB.getProject(W.projectId);
+  document.getElementById('print-running-head').textContent=((project?project.name:'Story')+' ').toUpperCase();
+  document.getElementById('print-body').textContent=(document.getElementById('editor').innerText||'').slice(0,400)+'…';
+  openPanel('print-panel');
+}
+function doPrint(){ window.print(); }
+
+/* Panel helpers */
+function openPanel(id){
+  closeAllPanels();
+  document.getElementById(id).classList.add('open');
+  document.getElementById('panel-backdrop').style.display='block';
+  if(id==='font-panel') document.body.classList.add('font-panel-open');
+}
+function closePanel(id){
+  document.getElementById(id).classList.remove('open');
+  document.getElementById('panel-backdrop').style.display='none';
+  if(id==='font-panel'){
+    document.body.classList.remove('font-panel-open');
+    clearSavedSelection();
+    // CSS restores pointer-events automatically via body class removal
+  }
+}
+function closeAllPanels(){
+  document.querySelectorAll('.writer-panel').forEach(p=>p.classList.remove('open'));
+  document.getElementById('panel-backdrop').style.display='none';
+  document.body.classList.remove('font-panel-open');
+  clearSavedSelection();
+}
+
+/* ════════════════════════════════════════
+   CHARACTERS
+   ════════════════════════════════════════ */
+const CF={
+  currentId:null, dirty:false,
+  simMode:'char', simHistory:[]
+};
+
+const SOUL_CATS=[
+  {id:'voice', label:'Voice & Speech', chips:['Short sentences','Speaks too slowly','Never finishes thoughts','Uses formal register always','Goes quiet when angry','Hides accent when nervous','Asks questions to deflect','Overexplains under stress','Laughs at the wrong moment','Mirrors whoever they\'re with','Swears only under real pressure','Very literal','Rich with metaphor','Dry and deadpan','Long dramatic pauses','Repeats last word of sentences','Says sorry before disagreeing','Talks to themselves','Needs the last word','Undercuts their own points']},
+  {id:'body',  label:'Body & Movement', chips:['Stands too close','Never still','Touches face when lying','Cracks knuckles before conflict','Flinches at sudden sound','Occupies too much space','Makes themselves small','Mirrors others unconsciously','Touches objects to calm','Can\'t maintain eye contact','Intense sustained eye contact','Moves like they\'re being watched','Fidgets with rings or hair','Freezes rather than fleeing','Tilts head when uncertain','Walks ahead of everyone','Holds breath in conflict','Slow deliberate blinks','Never sits with back to a door','Hands give everything away']},
+  {id:'wound', label:'Wound & Shadow', chips:['Shame spiral over small errors','Believes they\'re owed something','Can\'t receive kindness easily','Needs to be the rescuer','Terrified of being ordinary','Perfection as self-punishment','Confuses intensity with love','Doesn\'t believe they deserve rest','Makes themselves the villain of old stories','Loyalty past the point of sense','Needs to know they\'re needed','Allergic to asking for help','Punishes closeness','Performs strength constantly','Atoning for something real','Atoning for something imagined','Catastrophizes abandonment','Can\'t trust earned safety','Control as a love language','The wound they give everyone else']},
+  {id:'humour',label:'Humour & Warmth', chips:['Gallows humour only','Self-deprecating to a fault','Terrible puns, proud of them','Finds the absurd in grief','No sarcasm filter','Warm to strangers, cold to family','Laughs at themselves freely','Wit as armour','Teases those they love','Earnest about everything','Makes others feel seen fast','Funny in crisis, lost in calm','Collects small joys carefully','Brings food as love language','Remembers what people mention once','Celebrates others loudly','Never laughs at themselves','Tells long stories, nails the landing','Laughs at own jokes mid-sentence','Gentle needling']}
+];
+
+const MIXER_NAMES_F=['Aero','Bram','Cael','Dara','Elio','Fenn','Gaia','Hale','Iris','Jyn','Kael','Lark','Mira','Noel','Ora','Pax','Quin','Rael','Sable','Theo','Ulan','Vel','Wren','Xan','Yara','Zev'];
+const MIXER_NAMES_L=['Ash','Vane','Stone','Cross','Hale','Winter','Drake','Cole','March','Reed','Pierce','Quinn','Ward','Blaine','Ford','Grey','Hart','Frost','Lake','Shaw'];
+
+/* List */
+function renderCharList(filter){
+  const list=document.getElementById('chars-list');
+  const empty=document.getElementById('chars-empty');
+  list.innerHTML='';
+  const chars=DB.getChars();
+  const q=(filter||'').toLowerCase();
+  const all=Object.values(chars).filter(c=>!q||(c.name||'').toLowerCase().includes(q)||(c.essence||'').toLowerCase().includes(q));
+  all.sort((a,b)=>(a.name||'').localeCompare(b.name||''));
+  if(!all.length){ empty.classList.add('visible'); return; }
+  empty.classList.remove('visible');
+  all.forEach(c=>{
+    const card=document.createElement('div'); card.className='char-card';
+    card.innerHTML=`<div class="char-avatar">${(c.name||'?')[0].toUpperCase()}</div>
+      <div class="char-info">
+        <div class="char-name">${esc(c.name||'Unnamed')}</div>
+        <div class="char-essence">${esc(c.essence||'')}</div>
+        <div class="char-chips-row">
+          ${c.role?`<span class="role-chip ${c.role}">${c.role}</span>`:''}
+          ${c.status?`<span class="status-chip ${c.status}">${c.status}</span>`:''}
+        </div>
+      </div>
+      <span style="color:var(--text-ghost);font-size:16px">›</span>`;
+    card.onclick=()=>openCharDetail(c.id);
+    list.appendChild(card);
+  });
+}
+function filterChars(v){ renderCharList(v); }
+
+function newChar(){
+  const id=genId('char');
+  const active=DB.getActive();
+  DB.upsertChar({id,name:'New Character',essence:'',role:'',status:'alive',
+    age:'',pronouns:'',origin:'',occupation:'',chapters:'',appearance:'',
+    linkedChars:[],linkedLocs:[],soul:{},drives:'',stops:'',never:'',habit:'',
+    capture:'',simHistory:[],projectId:active?active.projectId:null});
+  openCharDetail(id);
+}
+
+/* Detail */
+function openCharDetail(id){
+  CF.currentId=id;
+  const c=DB.getChar(id); if(!c) return;
+  CF.simHistory=c.simHistory||[];
+
+  document.getElementById('char-name-display').textContent=c.name||'Unnamed';
+  renderCharTopChips(c);
+  buildRolePicker(c.role);
+  buildStatusPicker(c.status);
+  document.getElementById('cf-age').value=c.age||'';
+  document.getElementById('cf-pronouns').value=c.pronouns||'';
+  document.getElementById('cf-origin').value=c.origin||'';
+  document.getElementById('cf-occupation').value=c.occupation||'';
+  document.getElementById('cf-chapters').value=c.chapters||'';
+  document.getElementById('cf-appearance').value=c.appearance||'';
+  renderLinkedTags('char',c.linkedChars||[]);
+  renderLinkedTags('loc',c.linkedLocs||[]);
+  buildSoulSections(c.soul||{});
+  document.getElementById('cf-drives').value=c.drives||'';
+  document.getElementById('cf-stops').value=c.stops||'';
+  document.getElementById('cf-never').value=c.never||'';
+  document.getElementById('cf-habit').value=c.habit||'';
+  document.getElementById('char-capture').value=c.capture||'';
+  updateSimPrompt();
+  document.getElementById('sim-convo').classList.remove('visible');
+  document.getElementById('sim-msgs').innerHTML='';
+  setSimMode('char');
+  charTab('facts');
+  setCFDirty(false);
+
+  ['cf-age','cf-pronouns','cf-origin','cf-occupation','cf-chapters','cf-appearance',
+   'cf-drives','cf-stops','cf-never','cf-habit','char-capture'].forEach(elId=>{
+    const el=document.getElementById(elId);
+    if(el) el.oninput=()=>setCFDirty(true);
+  });
+
+  document.getElementById('char-detail').classList.add('visible');
+  DB.touchRecent({type:'char',id,name:c.name||'Unnamed',icon:'⬡',screen:'chars',ts:Date.now(),meta:c.role||'Character'});
+}
+
+function closeCharDetail(){
+  if(CF.dirty) saveCurrentChar();
+  document.getElementById('char-detail').classList.remove('visible');
+  renderCharList(document.getElementById('chars-search').value);
+}
+
+function renderCharTopChips(c){
+  const row=document.getElementById('char-topbar-chips'); row.innerHTML='';
+  if(c.role)   row.innerHTML+=`<span class="role-chip ${c.role}">${c.role}</span>`;
+  if(c.status) row.innerHTML+=`<span class="status-chip ${c.status}">${c.status}</span>`;
+}
+
+function charTab(name){
+  document.querySelectorAll('.char-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
+  document.querySelectorAll('.char-pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+name));
+  if(name==='simulate') updateSimPrompt();
+}
+
+function buildRolePicker(sel){
+  const c=document.getElementById('role-picker'); c.innerHTML='';
+  ['protagonist','antagonist','support','foil','narrator','unknown'].forEach(r=>{
+    const btn=document.createElement('button');
+    btn.className='pick-chip'+(sel===r?' sel-'+r:'');
+    btn.textContent=r;
+    btn.onclick=()=>{
+      const ch=DB.getChar(CF.currentId); if(!ch) return;
+      ch.role=r; DB.upsertChar(ch); buildRolePicker(r); renderCharTopChips(ch); setCFDirty(false);
+    };
+    c.appendChild(btn);
+  });
+}
+function buildStatusPicker(sel){
+  const c=document.getElementById('status-picker'); c.innerHTML='';
+  ['alive','dead','missing','unknown'].forEach(s=>{
+    const btn=document.createElement('button');
+    btn.className='pick-chip'+(sel===s?' sel-'+s:'');
+    btn.textContent=s;
+    btn.onclick=()=>{
+      const ch=DB.getChar(CF.currentId); if(!ch) return;
+      ch.status=s; DB.upsertChar(ch); buildStatusPicker(s); renderCharTopChips(ch); setCFDirty(false);
+    };
+    c.appendChild(btn);
+  });
+}
+
+function renderLinkedTags(type,arr){
+  const el=document.getElementById(type==='char'?'cf-linked-chars':'cf-linked-locs');
+  el.innerHTML='';
+  (arr||[]).forEach((name,i)=>{
+    const tag=document.createElement('div'); tag.className='link-tag';
+    tag.innerHTML=esc(name);
+    const del=document.createElement('button'); del.className='link-tag-del'; del.textContent='✕';
+    del.onclick=()=>cfRemoveLink(type,i);
+    tag.appendChild(del); el.appendChild(tag);
+  });
+}
+function cfAddLink(type){
+  const inp=document.getElementById(type==='char'?'cf-link-char':'cf-link-loc');
+  const val=inp.value.trim(); if(!val) return;
+  const c=DB.getChar(CF.currentId); if(!c) return;
+  if(type==='char'){c.linkedChars=c.linkedChars||[];c.linkedChars.push(val);renderLinkedTags('char',c.linkedChars);}
+  else{c.linkedLocs=c.linkedLocs||[];c.linkedLocs.push(val);renderLinkedTags('loc',c.linkedLocs);}
+  inp.value=''; DB.upsertChar(c); setCFDirty(false);
+}
+function cfRemoveLink(type,i){
+  const c=DB.getChar(CF.currentId); if(!c) return;
+  if(type==='char'){c.linkedChars.splice(i,1);renderLinkedTags('char',c.linkedChars);}
+  else{c.linkedLocs.splice(i,1);renderLinkedTags('loc',c.linkedLocs);}
+  DB.upsertChar(c);
+}
+
+/* Soul chips */
+function buildSoulSections(soulData){
+  const container=document.getElementById('soul-sections'); container.innerHTML='';
+  SOUL_CATS.forEach(cat=>{
+    const selected=soulData[cat.id]||[];
+    const sec=document.createElement('div'); sec.className='soul-section';
+    const hdr=document.createElement('div'); hdr.className='soul-hdr';
+    hdr.innerHTML=`<span class="soul-title">${cat.label}</span><button class="reroll-btn" onclick="rerollSoul('${cat.id}')">⚄ Suggest</button>`;
+    sec.appendChild(hdr);
+    const cloud=document.createElement('div'); cloud.className='chip-cloud'; cloud.id='soul-cloud-'+cat.id;
+    const toShow=[...new Set([...selected,...shuffle([...cat.chips])])].slice(0,10);
+    toShow.forEach(chip=>{
+      const btn=document.createElement('button');
+      btn.className='soul-chip'+(selected.includes(chip)?' selected':'');
+      btn.textContent=chip;
+      btn.onclick=()=>toggleSoulChip(cat.id,chip,btn);
+      cloud.appendChild(btn);
+    });
+    sec.appendChild(cloud);
+    const tags=document.createElement('div'); tags.className='sel-tags'; tags.id='soul-tags-'+cat.id;
+    selected.forEach(chip=>tags.appendChild(makeSoulTag(cat.id,chip)));
+    sec.appendChild(tags);
+    container.appendChild(sec);
+  });
+}
+function toggleSoulChip(catId,chip,btn){
+  const c=DB.getChar(CF.currentId); if(!c) return;
+  c.soul=c.soul||{}; c.soul[catId]=c.soul[catId]||[];
+  const i=c.soul[catId].indexOf(chip);
+  if(i>=0){
+    c.soul[catId].splice(i,1); btn.classList.remove('selected');
+    const t=document.getElementById('soul-tags-'+catId);
+    const el=[...t.querySelectorAll('.sel-tag')].find(x=>x.dataset.chip===chip);
+    if(el) el.remove();
+  } else {
+    c.soul[catId].push(chip); btn.classList.add('selected');
+    document.getElementById('soul-tags-'+catId).appendChild(makeSoulTag(catId,chip));
+  }
+  DB.upsertChar(c);
+}
+function makeSoulTag(catId,chip){
+  const tag=document.createElement('div'); tag.className='sel-tag'; tag.dataset.chip=chip;
+  tag.innerHTML=esc(chip);
+  const del=document.createElement('button'); del.className='sel-tag-del'; del.textContent='✕';
+  del.onclick=()=>removeSoulTag(catId,chip);
+  tag.appendChild(del); return tag;
+}
+function removeSoulTag(catId,chip){
+  const c=DB.getChar(CF.currentId); if(!c) return;
+  c.soul=c.soul||{}; c.soul[catId]=(c.soul[catId]||[]).filter(x=>x!==chip);
+  const cloud=document.getElementById('soul-cloud-'+catId);
+  if(cloud){const btn=[...cloud.querySelectorAll('.soul-chip')].find(b=>b.textContent===chip);if(btn)btn.classList.remove('selected');}
+  const tags=document.getElementById('soul-tags-'+catId);
+  if(tags){const el=[...tags.querySelectorAll('.sel-tag')].find(x=>x.dataset.chip===chip);if(el)el.remove();}
+  DB.upsertChar(c);
+}
+function rerollSoul(catId){
+  const cat=SOUL_CATS.find(c=>c.id===catId); if(!cat) return;
+  const c=DB.getChar(CF.currentId);
+  const selected=c?(c.soul||{})[catId]||[]:[];
+  const cloud=document.getElementById('soul-cloud-'+catId); cloud.innerHTML='';
+  const toShow=[...new Set([...selected,...shuffle([...cat.chips])])].slice(0,10);
+  toShow.forEach(chip=>{
+    const btn=document.createElement('button');
+    btn.className='soul-chip'+(selected.includes(chip)?' selected':'');
+    btn.textContent=chip;
+    btn.onclick=()=>toggleSoulChip(catId,chip,btn);
+    cloud.appendChild(btn);
+  });
+}
+
+/* Save / dirty */
+function setCFDirty(d){
+  CF.dirty=d;
+  const ind=document.getElementById('char-save-ind');
+  if(d){ind.textContent='unsaved changes';ind.classList.add('unsaved');}
+  else{ind.textContent='saved ✓';ind.classList.remove('unsaved');}
+}
+function saveCurrentChar(){
+  if(!CF.currentId) return;
+  const c=DB.getChar(CF.currentId)||{id:CF.currentId};
+  c.name=document.getElementById('char-name-display').textContent;
+  c.age=document.getElementById('cf-age').value;
+  c.pronouns=document.getElementById('cf-pronouns').value;
+  c.origin=document.getElementById('cf-origin').value;
+  c.occupation=document.getElementById('cf-occupation').value;
+  c.chapters=document.getElementById('cf-chapters').value;
+  c.appearance=document.getElementById('cf-appearance').value;
+  c.drives=document.getElementById('cf-drives').value;
+  c.stops=document.getElementById('cf-stops').value;
+  c.never=document.getElementById('cf-never').value;
+  c.habit=document.getElementById('cf-habit').value;
+  c.capture=document.getElementById('char-capture').value;
+  c.simHistory=CF.simHistory;
+  DB.upsertChar(c); setCFDirty(false); sfToast('Character saved ✓');
+}
+
+/* Name modal */
+function openCharNameModal(){
+  const c=DB.getChar(CF.currentId); if(!c) return;
+  document.getElementById('cn-name').value=c.name||'';
+  document.getElementById('cn-essence').value=c.essence||'';
+  document.getElementById('char-name-overlay').classList.add('visible');
+  setTimeout(()=>document.getElementById('cn-name').focus(),120);
+}
+function saveCharName(){
+  const name=document.getElementById('cn-name').value.trim()||'Unnamed';
+  const essence=document.getElementById('cn-essence').value.trim();
+  const c=DB.getChar(CF.currentId); if(!c) return;
+  c.name=name; c.essence=essence; DB.upsertChar(c);
+  document.getElementById('char-name-display').textContent=name;
+  document.getElementById('char-name-overlay').classList.remove('visible');
+  setCFDirty(false);
+}
+
+/* Delete */
+function confirmCharDelete(){
+  const c=DB.getChar(CF.currentId);
+  document.getElementById('confirm-del-name').textContent=c?c.name:'this character';
+  document.getElementById('confirm-del-overlay').classList.add('visible');
+}
+function doCharDelete(){
+  if(!CF.currentId) return;
+  DB.deleteChar(CF.currentId);
+  document.getElementById('confirm-del-overlay').classList.remove('visible');
+  closeCharDetail(); sfToast('Character deleted');
+}
+
+/* Simulate */
+function updateSimPrompt(){
+  if(!CF.currentId) return;
+  const c=DB.getChar(CF.currentId); if(!c) return;
+  const lines=[];
+  lines.push(`You are ${c.name||'a character'}${c.essence?' — '+c.essence:''}.`);
+  if(c.role) lines.push(`Story role: ${c.role}.`);
+  const vitals=[c.age&&'Age '+c.age,c.pronouns,c.origin,c.occupation].filter(Boolean);
+  if(vitals.length) lines.push('Vitals: '+vitals.join(', ')+'.');
+  if(c.appearance) lines.push('Appearance: '+c.appearance);
+  SOUL_CATS.forEach(cat=>{
+    const sel=(c.soul||{})[cat.id];
+    if(sel&&sel.length) lines.push(cat.label+': '+sel.join('; ')+'.');
+  });
+  if(c.drives) lines.push('Driven by: '+c.drives);
+  if(c.stops)  lines.push('Held back by: '+c.stops);
+  if(c.never)  lines.push('Would never forgive: '+c.never);
+  if(c.habit)  lines.push('Physical habit: '+c.habit);
+  if(c.capture) lines.push('\nAuthor notes:\n'+c.capture);
+  lines.push('\nRespond only as this character. Stay in voice. Do not break character unless the message starts with [Author].');
+  document.getElementById('sim-prompt-box').textContent=lines.join('\n');
+}
+function beginSim(){
+  CF.simHistory=[];
+  document.getElementById('sim-msgs').innerHTML='';
+  document.getElementById('sim-convo').classList.add('visible');
+  document.getElementById('sim-input').focus();
+}
+function resetSim(){ CF.simHistory=[]; document.getElementById('sim-msgs').innerHTML=''; }
+function setSimMode(mode){
+  CF.simMode=mode;
+  document.getElementById('sim-mode-char').classList.toggle('active',mode==='char');
+  document.getElementById('sim-mode-char').classList.remove('auth-active');
+  document.getElementById('sim-mode-author').classList.toggle('auth-active',mode==='author');
+  document.getElementById('sim-mode-author').classList.remove('active');
+  document.getElementById('sim-input').placeholder=mode==='char'?'Speak to the character…':'Author note (out of character)…';
+}
+async function sendSim(){
+  const inp=document.getElementById('sim-input'), text=inp.value.trim(); if(!text) return;
+  const apiKey=(localStorage.getItem('sf_apikey')||'').trim();
+  if(!apiKey){
+    addSimMsg('char-r','⚠ No API key set. Tap ⚙ Settings on the Hub and paste your Anthropic API key to use the simulator.');
+    scrollSim(); return;
+  }
+  inp.value='';
+  const isAuthor=CF.simMode==='author';
+  addSimMsg(isAuthor?'author':'user',(isAuthor?'[Author] ':'')+text);
+  scrollSim();
+  CF.simHistory.push({role:'user',content:isAuthor?'[Author note]: '+text:text});
+  const typing=addSimMsg('char-r','…'); scrollSim();
+  try{
+    const resp=await fetch('https://api.anthropic.com/v1/messages',{
+      method:'POST',
+      headers:{
+        'Content-Type':'application/json',
+        'x-api-key':apiKey,
+        'anthropic-version':'2023-06-01',
+        'anthropic-dangerous-direct-browser-access':'true'
+      },
+      body:JSON.stringify({
+        model:'claude-sonnet-4-20250514',
+        max_tokens:1000,
+        system:document.getElementById('sim-prompt-box').textContent,
+        messages:CF.simHistory
+      })
+    });
+    if(!resp.ok){
+      const err=await resp.json().catch(()=>({}));
+      throw new Error(err.error?.message||'API error '+resp.status);
+    }
+    const data=await resp.json();
+    const reply=(data.content||[]).map(b=>b.text||'').join('');
+    if(!reply){ throw new Error('Empty response from API'); }
+    typing.remove(); addSimMsg('char-r',reply);
+    CF.simHistory.push({role:'assistant',content:reply});
+    scrollSim(); setCFDirty(true);
+  }catch(e){
+    typing.textContent='Error: '+(e.message||'Check network or API key in Settings.');
+  }
+}
+function addSimMsg(cls,text){
+  const el=document.createElement('div'); el.className='sim-msg '+cls; el.textContent=text;
+  document.getElementById('sim-msgs').appendChild(el); return el;
+}
+function scrollSim(){ const m=document.getElementById('sim-msgs'); m.scrollTop=m.scrollHeight; }
+
+
+/* ════════════════════════════════════════
+   CHARACTER MIXER
+   ════════════════════════════════════════ */
+let mixerState={};
+function openMixerOverlay(){
+  mixerState={};
+  SOUL_CATS.forEach(cat=>{ mixerState[cat.id]=pickRandom(cat.chips); });
+  mixerState.name=pickRandom(MIXER_NAMES_F)+' '+pickRandom(MIXER_NAMES_L);
+  renderMixer();
+  document.getElementById('mixer-overlay').classList.add('visible');
+}
+function closeMixerOverlay(){ document.getElementById('mixer-overlay').classList.remove('visible'); }
+function renderMixer(){
+  document.getElementById('mixer-char-name').textContent=mixerState.name;
+  document.getElementById('mixer-impression').textContent=(mixerState.voice||'')+'. '+(mixerState.body||'')+'.';
+  const cats=document.getElementById('mixer-cats'); cats.innerHTML='';
+  SOUL_CATS.forEach(cat=>{
+    const row=document.createElement('div'); row.className='mixer-cat-row';
+    row.innerHTML=`<span class="mixer-cat-lbl">${cat.label}</span><span class="mixer-cat-val">${esc(mixerState[cat.id]||'')}</span>`;
+    const btn=document.createElement('button'); btn.className='mixer-reroll'; btn.textContent='⚄';
+    btn.onclick=()=>{ mixerState[cat.id]=pickRandom(cat.chips); renderMixer(); };
+    row.appendChild(btn); cats.appendChild(row);
+  });
+}
+function mixerRollAll(){
+  SOUL_CATS.forEach(cat=>{ mixerState[cat.id]=pickRandom(cat.chips); });
+  mixerState.name=pickRandom(MIXER_NAMES_F)+' '+pickRandom(MIXER_NAMES_L);
+  renderMixer();
+}
+function mixerSaveAsChar(){
+  const id=genId('char');
+  const soul={};
+  SOUL_CATS.forEach(cat=>{ soul[cat.id]=[mixerState[cat.id]]; });
+  const active=DB.getActive();
+  DB.upsertChar({id,name:mixerState.name,essence:'',role:'',status:'alive',
+    age:'',pronouns:'',origin:'',occupation:'',chapters:'',appearance:'',
+    linkedChars:[],linkedLocs:[],soul,drives:'',stops:'',never:'',habit:'',
+    capture:'',simHistory:[],projectId:active?active.projectId:null});
+  closeMixerOverlay(); openCharDetail(id); sfToast('Character created from Mixer');
+}
+
+
+/* ════════════════════════════════════════
+   GLOBAL EVENTS
+   ════════════════════════════════════════ */
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    closeAllPanels();
+    document.querySelectorAll('.sf-overlay.visible').forEach(el=>el.classList.remove('visible'));
+    if(W.focusMode) toggleFocusMode();
+  }
+});
+
+document.getElementById('ns-title').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('ns-subtitle').focus(); });
+document.getElementById('ns-subtitle').addEventListener('keydown',e=>{ if(e.key==='Enter') createNewStory(); });
+document.getElementById('cn-name').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('cn-essence').focus(); });
+document.getElementById('cn-essence').addEventListener('keydown',e=>{ if(e.key==='Enter') saveCharName(); });
+
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&currentScreen==='writer') writerSave(true);
+});
+
+
+/* ════════════════════════════════════════
+   INIT
+   ════════════════════════════════════════ */
+(function init(){
+  applyTheme(DB.getTheme());
+  refreshHub();
+})();
+
+</script>
+</body>
+</html>
